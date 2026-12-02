@@ -183,7 +183,8 @@ func main() {
 
 	go job.ListenForExternalTriggeredJobs(dataimport.JobIDAutoImportPrefix, handler.handleAutoImportJobStatus, svcs.MongoDB, svcs.Log)
 	go memoisation.RunMemoisationGarbageCollector(uint32(cfg.MemoisationGCIntervalSec), uint32(cfg.MaxUnretrievedMemoisationAgeSec), svcs.MongoDB, svcs.TimeStamper, svcs.Log)
-	go garbageCollectMultiPartUploads(600, svcs.MultiPartUpload)
+	go garbageCollectMultiPartUploads(600, svcs.MultiPartUpload, svcs.Log)
+	go garbageCollectEC2(960, svcs.JobManager, svcs.Log)
 
 	log.Fatal(
 		http.ListenAndServe(":8080",
@@ -193,9 +194,19 @@ func main() {
 				handlers.AllowedOrigins([]string{"*"}))(router.Router)))
 }
 
-func garbageCollectMultiPartUploads(intervalSec int, mpu *multipartupload.MultiPartUploadHandler) {
+func garbageCollectMultiPartUploads(intervalSec int, mpu *multipartupload.MultiPartUploadHandler, l logger.ILogger) {
 	for range time.Tick(time.Second * time.Duration(intervalSec)) {
-		mpu.GarbageCollect()
+		if err := mpu.GarbageCollect(); err != nil {
+			l.Errorf("Failed to garbage collect multi-part uploads: %v", err)
+		}
+	}
+}
+
+func garbageCollectEC2(intervalSec int, jm services.JobManagerInterface, l logger.ILogger) {
+	for range time.Tick(time.Second * time.Duration(intervalSec)) {
+		if err := jm.GarbageCollect(); err != nil {
+			l.Errorf("Failed to garbage collect EC2s: %v", err)
+		}
 	}
 }
 
@@ -252,7 +263,9 @@ func initServices(cfg *config.APIConfig, m *melody.Melody, apiInstanceId string)
 	}
 
 	// Init logger - this used to be local=stdout, cloud env=cloudwatch, but we now write all logs to stdout
-	iLog := &logger.StdErrLogger{}
+	// NOTE 2026 Nov eve of v5 release - we've been logging to stderr for some reason, and timestamps have just
+	// been added back for this to make sense out of a docker stdout log... so switch to stdout and log times now!
+	iLog := logger.MakeStdOutLogger(true)
 	iLog.SetLogLevel(cfg.LogLevel)
 
 	// Connect to mongo

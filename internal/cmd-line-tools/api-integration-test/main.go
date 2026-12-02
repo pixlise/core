@@ -134,7 +134,7 @@ func main() {
 			log.Fatal(err)
 		}
 
-		dbCollections.InitCollections(db, &logger.StdErrLogger{}, "")
+		dbCollections.InitCollections(db, logger.MakeStdOutErrLogger(false), "")
 
 		runLocalTests(apiHost, testType == "ci")
 	} else {
