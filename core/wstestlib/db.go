@@ -15,10 +15,10 @@ func GetDB() *mongo.Database {
 func GetDBWithEnvironment(envName string) *mongo.Database {
 	if db == nil {
 		// Connect to a local one ONLY
-		logger := logger.StdErrLogger{}
+		logger := logger.MakeStdOutErrLogger(false)
 		logger.SetLogLevel(2)
 
-		client, _, err := mongoDBConnection.ConnectToMongo(nil, "", &logger, false)
+		client, _, err := mongoDBConnection.ConnectToMongo(nil, "", logger, false)
 		if err != nil {
 			// This meant it was hard to catch when it was failing because DB not running locally
 			//log.Fatal(err)

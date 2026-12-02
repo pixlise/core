@@ -263,7 +263,9 @@ func initServices(cfg *config.APIConfig, m *melody.Melody, apiInstanceId string)
 	}
 
 	// Init logger - this used to be local=stdout, cloud env=cloudwatch, but we now write all logs to stdout
-	iLog := &logger.StdErrLogger{}
+	// NOTE 2026 Nov eve of v5 release - we've been logging to stderr for some reason, and timestamps have just
+	// been added back for this to make sense out of a docker stdout log... so switch to stdout and log times now!
+	iLog := logger.MakeStdOutLogger(true)
 	iLog.SetLogLevel(cfg.LogLevel)
 
 	// Connect to mongo
