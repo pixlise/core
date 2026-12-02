@@ -19,27 +19,49 @@ package logger
 
 import (
 	"fmt"
+	"log"
 )
 
 // StdOutLogger - For mocking out in tests
 type StdOutLogger struct {
-	logLevel LogLevel
+	logLevel      LogLevel
+	logTimestamp  bool
+	logToStdError bool
+}
+
+func MakeStdOutLogger(logTimestamp bool) ILogger {
+	return &StdOutLogger{LogDebug, logTimestamp, false}
+}
+
+func MakeStdOutErrLogger(logTimestamp bool) ILogger {
+	return &StdOutLogger{LogDebug, logTimestamp, true}
 }
 
 func (l *StdOutLogger) Printf(level LogLevel, format string, a ...interface{}) {
 	txt := logLevelPrefix[level] + ": " + fmt.Sprintf(format, a...)
-	fmt.Println(txt)
+	if l.logTimestamp {
+		txt = getTime() + " " + txt
+	}
+
+	if l.logToStdError {
+		log.Println(txt)
+	} else {
+		fmt.Println(txt)
+	}
 }
+
 func (l *StdOutLogger) Debugf(format string, a ...interface{}) {
 	if l.logLevel <= LogDebug {
 		l.Printf(LogDebug, format, a...)
 	}
 }
+
 func (l *StdOutLogger) Infof(format string, a ...interface{}) {
 	if l.logLevel <= LogInfo {
 		l.Printf(LogInfo, format, a...)
 	}
 }
+
 func (l *StdOutLogger) Errorf(format string, a ...interface{}) {
 	l.Printf(LogError, format, a...)
 }
@@ -50,5 +72,6 @@ func (l *StdOutLogger) SetLogLevel(level LogLevel) {
 func (l *StdOutLogger) GetLogLevel() LogLevel {
 	return l.logLevel
 }
+
 func (l *StdOutLogger) Close() {
 }

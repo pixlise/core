@@ -72,6 +72,8 @@ type JobManagerInterface interface {
 
 	RunScheduledPostImportJobs(scan *protos.ScanItem) ([]string, error)
 	RunScheduledJob(job *protos.ScheduledJob, scan *protos.ScanItem) (string, error)
+
+	GarbageCollect() error
 }
 
 type APIServices struct {
