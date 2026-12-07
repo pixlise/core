@@ -60,7 +60,7 @@ func ImportForTrigger(
 	db *mongo.Database,
 	log logger.ILogger,
 	remoteFS fileaccess.FileAccess) (ImportResult, error) {
-	sourceBucket, sourceFilePath, datasetID, jobId, err := decodeImportTrigger(triggerMessage)
+	sourceBucket, sourceFilePath, datasetID, jobId, _ /*tsTrigger*/, err := DecodeImportTrigger(triggerMessage)
 
 	// Report a status so API/users can track what's going on already
 	logId := os.Getenv("AWS_LAMBDA_LOG_GROUP_NAME") + "/|/" + os.Getenv("AWS_LAMBDA_LOG_STREAM_NAME")

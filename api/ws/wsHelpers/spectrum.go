@@ -712,6 +712,11 @@ func GenerateSpectrumRangeWithOp(
 	if channelStart < 0 {
 		return nil, fmt.Errorf("Negative channel start")
 	}
+	// For now, limit channel end so we don't send back errors as existing expression Total Counts seems to be requesting 2->4104
+	// TODO: Remove this, and check what UI-side typescript was doing at this point???
+	if channelEnd > 4095 {
+		channelEnd = 4095
+	}
 
 	// NOTE: There is an other implementation of spectrum range calculation in runtime.go for expression running. The two implementations are unfortunately incompatible
 	//       so were not able to be put in a single utility function as the expression runner pre-loads all spectra and caches them in a map as opposed to here we're reading

@@ -42,8 +42,8 @@ type datasetReprocessSNSRequest struct {
 var JobIDAutoImportPrefix = "auto-import-"
 
 // Decoding trigger message
-// Returns: sourceBucket (optional), sourceFilePath (optional), datasetID, jobId
-func decodeImportTrigger(triggerMessageBody []byte) (string, string, string, string, error) {
+// Returns: sourceBucket (optional), sourceFilePath (optional), datasetID, jobId, time stamp, error (or nil if ok)
+func DecodeImportTrigger(triggerMessageBody []byte) (string, string, string, string, time.Time, error) {
 	datasetID := ""
 
 	// job ID to use - we save DB updates about our status using this id
@@ -53,37 +53,39 @@ func decodeImportTrigger(triggerMessageBody []byte) (string, string, string, str
 	sourceFilePath := ""
 	sourceBucket := ""
 
+	timeStamp := time.Time{}
+
 	if strings.Contains(string(triggerMessageBody), "\"datasetID\":") {
 		// Assume it's a dataset add-on
 		var triggerSNS datasetReprocessSNSRequest
 		// Work out which kind of trigger it is
 		err := json.Unmarshal(triggerMessageBody, &triggerSNS)
 		if err != nil {
-			return "", "", "", "", fmt.Errorf("Failed to decode dataset reprocess trigger: %v", err)
+			return "", "", "", "", time.Time{}, fmt.Errorf("Failed to decode dataset reprocess trigger: %v", err)
 		}
 
 		// If we have a dataset ID specified, just use that
 		if len(triggerSNS.DatasetID) > 0 {
 			datasetID = triggerSNS.DatasetID
 		} else {
-			return "", "", "", "", fmt.Errorf("Failed to find dataset ID in reprocess trigger")
+			return "", "", "", "", time.Time{}, fmt.Errorf("Failed to find dataset ID in reprocess trigger")
 		}
 
 		if len(triggerSNS.JobID) > 0 {
 			jobID = triggerSNS.JobID
 		} else {
-			return "", "", "", "", fmt.Errorf("Failed to find job ID in reprocess trigger")
+			return "", "", "", "", time.Time{}, fmt.Errorf("Failed to find job ID in reprocess trigger")
 		}
 	} else {
 		// Maybe it's a packaged S3 object inside an SNS message
 		var snsMsg awsutil.Event
 		err := snsMsg.UnmarshalJSON(triggerMessageBody)
 		if err != nil {
-			return "", "", "", "", fmt.Errorf("Failed to decode dataset import trigger: %v", err)
+			return "", "", "", "", time.Time{}, fmt.Errorf("Failed to decode dataset import trigger: %v", err)
 		}
 
 		if len(snsMsg.Records) < 1 || snsMsg.Records[0].EventSource != "aws:s3" {
-			return "", "", "", "", errors.New("Unexpected or no message type embedded in triggering SNS message")
+			return "", "", "", "", time.Time{}, errors.New("Unexpected or no message type embedded in triggering SNS message")
 		}
 
 		sourceFilePath = snsMsg.Records[0].S3.Object.Key
@@ -94,14 +96,16 @@ func decodeImportTrigger(triggerMessageBody []byte) (string, string, string, str
 
 		if err != nil {
 			// We expected a valid archive file name, if this isn't one, stop here
-			return "", "", "", "", fmt.Errorf("Expected archive file, got: %v. Error: %v", sourceFilePath, err)
+			return "", "", "", "", time.Time{}, fmt.Errorf("Expected archive file, got: %v. Error: %v", sourceFilePath, err)
 		}
 
 		// So this is basically a new dataset download, generate a fresh log ID
 		jobID = fmt.Sprintf("%v%v (%v)", JobIDAutoImportPrefix, time.Now().Format("02-Jan-2006 15-04-05"), utils.RandStringBytesMaskImpr(8))
+
+		timeStamp = snsMsg.Records[0].EventTime
 	}
 
-	return sourceBucket, sourceFilePath, datasetID, jobID, nil
+	return sourceBucket, sourceFilePath, datasetID, jobID, timeStamp, nil
 }
 
 // Firing a trigger message. Anything calling this is triggering a dataset reimport via a lambda function
