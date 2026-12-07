@@ -21,6 +21,7 @@ package awsutil
 
 import (
 	"encoding/json"
+	"time"
 
 	"github.com/aws/aws-lambda-go/events"
 	"github.com/aws/aws-sdk-go/aws/arn"
@@ -40,6 +41,7 @@ type Record struct {
 	EventSource    string
 	EventSourceArn string
 	AWSRegion      string
+	EventTime      time.Time
 	S3             events.S3Entity
 	SQS            events.SQSMessage
 	SNS            events.SNSEntity
@@ -52,7 +54,11 @@ type Event struct {
 // getEventType - Get the event type from the stream
 func (event *Event) getEventType(data []byte) eventType {
 	temp := make(map[string]interface{})
-	json.Unmarshal(data, &temp)
+	/*err :=*/ json.Unmarshal(data, &temp)
+	// if err != nil {
+	// 	fmt.Println(err)
+	// }
+	// TODO: The above wasn't in OG code, but should've been!
 
 	recordsList, _ := temp["Records"].([]interface{})
 	if len(recordsList) <= 0 {
@@ -90,6 +96,7 @@ func (event *Event) mapS3EventRecords(s3Event *events.S3Event) error {
 			EventSourceArn: s3Record.S3.Bucket.Arn,
 			AWSRegion:      s3Record.AWSRegion,
 			S3:             s3Record.S3,
+			EventTime:      s3Record.EventTime,
 		})
 	}
 
@@ -123,6 +130,7 @@ func (event *Event) mapSNSEventRecords(snsEvent *events.SNSEvent) error {
 			EventSourceArn: snsRecord.SNS.TopicArn,
 			AWSRegion:      topicArn.Region,
 			SNS:            snsRecord.SNS,
+			EventTime:      snsRecord.SNS.Timestamp,
 		})
 		//}
 	}
@@ -153,6 +161,7 @@ func (event *Event) mapSQSEventRecords(sqsEvent *events.SQSEvent) error {
 				AWSRegion:      sqsRecord.AWSRegion,
 				SQS:            sqsRecord,
 				S3:             s3Record.S3,
+				EventTime:      s3Record.EventTime,
 			})
 		}
 	}

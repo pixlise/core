@@ -399,8 +399,9 @@ func HandleSpectrumDetectorsReq(req *protos.SpectrumDetectorsReq, hctx wsHelpers
 				}
 			}
 
-			if readType == int(protos.SpectrumType_SPECTRUM_NORMAL) && len(detector) > 0 {
-				// Only mark it if we have a normal spectrum for this detector
+			if len(detector) > 0 &&
+				(readType == int(protos.SpectrumType_SPECTRUM_NORMAL) || readType == int(protos.SpectrumType_SPECTRUM_BULK)) {
+				// Only mark it if we have a normal (or bulk, for case of not-yet-downlinked normal spectra) spectrum for this detector
 				detectors[detector] = true
 			}
 		}
