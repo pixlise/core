@@ -55,7 +55,9 @@ func getMinMaxPoints(points []HullPoint) (HullPoint, HullPoint) {
 func distanceFromLine(point HullPoint, line1 HullPoint, line2 HullPoint) float64 {
 	vY := line2.Point.Y - line1.Point.Y
 	vX := line1.Point.X - line2.Point.X
-	return (vX*(point.Point.Y-line1.Point.Y) + vY*(point.Point.X-line1.Point.X))
+
+	// Explicit conversion to stop infinite recursion on arm64
+	return float64(vX*(point.Point.Y-line1.Point.Y)) + float64(vY*(point.Point.X-line1.Point.X))
 }
 
 /**
@@ -71,6 +73,10 @@ func distalPoints(line1 HullPoint, line2 HullPoint, points []HullPoint) ([]HullP
 	var max_distance float64
 
 	for _, point := range points {
+		if point.Point == line1.Point || point.Point == line2.Point {
+			continue
+		}
+
 		distance = distanceFromLine(point, line1, line2)
 
 		if distance > 0 {

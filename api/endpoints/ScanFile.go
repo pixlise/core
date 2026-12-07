@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"github.com/pixlise/core/v4/api/dbCollections"
+	queryparams "github.com/pixlise/core/v4/api/endpoints/query-params"
 	"github.com/pixlise/core/v4/api/filepaths"
 	apiRouter "github.com/pixlise/core/v4/api/router"
 	"github.com/pixlise/core/v4/api/services"
@@ -34,9 +35,8 @@ func checkScanAccessForHttpUser(ctx context.Context, requireEdit bool, scanId st
 		return "", fmt.Errorf("Failed to determine user id impersonation status: %v", err)
 	}
 
-	memberOfGroupIds, isMemberOfNoGroups := wsHelpers.GetCachedUserGroupMembership(userId)
-	viewerOfGroupIds, isViewerOfNoGroups := wsHelpers.GetCachedUserGroupViewership(userId)
-	if !isMemberOfNoGroups && !isViewerOfNoGroups {
+	viewerOfGroupIds, memberOfGroupIds, err := wsHelpers.GetCachedUserGroupAccess(userId, svcs.MongoDB)
+	if err != nil {
 		return "", errorwithstatus.MakeBadRequestError(errors.New("User has no group membership, can't determine permissions"))
 	}
 
@@ -63,12 +63,12 @@ func PutScanFile(params apiRouter.ApiHandlerGenericParams) error {
 		return errorwithstatus.MakeBadRequestError(errors.New("PutScanFile not allowed"))
 	}
 
-	scanId := params.PathParams[ScanIdentifier]
+	scanId := params.PathParams[queryparams.ScanIdentifier]
 	if err := wsHelpers.CheckStringField(&scanId, "scan", 1, wsHelpers.IdFieldMaxLength); err != nil {
 		return err
 	}
 
-	fileName := strings.ReplaceAll(params.PathParams[FileNameIdentifier], "\\", "/")
+	fileName := strings.ReplaceAll(params.PathParams[queryparams.FileNameIdentifier], "\\", "/")
 	fileName = strings.TrimSpace(path.Base(fileName))
 	if fileName == "." || fileName == ".." || fileName == "/" {
 		fileName = ""
@@ -147,7 +147,7 @@ func PutScanFile(params apiRouter.ApiHandlerGenericParams) error {
 func GetScanFile(params apiRouter.ApiHandlerGenericParams) error {
 	ctx := params.Request.Context()
 
-	scanId := params.PathParams[ScanIdentifier]
+	scanId := params.PathParams[queryparams.ScanIdentifier]
 	fileId := params.PathParams[ScanFileIdentifier]
 
 	if _, err := checkScanAccessForHttpUser(ctx, false, scanId, params.Svcs, params.UserInfo.UserID); err != nil {

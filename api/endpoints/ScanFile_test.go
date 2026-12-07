@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/pixlise/core/v4/api/dbCollections"
+	queryparams "github.com/pixlise/core/v4/api/endpoints/query-params"
 	apiRouter "github.com/pixlise/core/v4/api/router"
 	"github.com/pixlise/core/v4/api/services"
 	"github.com/pixlise/core/v4/api/services/servicesMock"
@@ -47,7 +48,7 @@ func putScanFileForTest(svcs *services.APIServices, user jwtparser.JWTUserInfo, 
 	err := PutScanFile(apiRouter.ApiHandlerGenericParams{
 		Svcs:       svcs,
 		UserInfo:   user,
-		PathParams: map[string]string{ScanIdentifier: scanId, FileNameIdentifier: fileName},
+		PathParams: map[string]string{queryparams.ScanIdentifier: scanId, queryparams.FileNameIdentifier: fileName},
 		Writer:     resp,
 		Request:    req,
 	})
@@ -59,7 +60,7 @@ func getScanFileForTest(svcs *services.APIServices, user jwtparser.JWTUserInfo, 
 	err := GetScanFile(apiRouter.ApiHandlerGenericParams{
 		Svcs:       svcs,
 		UserInfo:   user,
-		PathParams: map[string]string{ScanIdentifier: scanId, ScanFileIdentifier: fileId},
+		PathParams: map[string]string{queryparams.ScanIdentifier: scanId, ScanFileIdentifier: fileId},
 		Writer:     resp,
 		Request:    httptest.NewRequest("GET", "/scan-files/download/"+scanId+"/"+fileId, nil),
 	})

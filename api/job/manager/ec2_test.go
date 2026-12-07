@@ -39,6 +39,23 @@ func Example_jobmanager_getJobsPerNode() {
 }
 
 /*
+Left in for manual testing
+
+func Example_jobmanager_garbageCollectEC2() {
+	sess, err := session.NewSessionWithOptions(session.Options{Profile: "pixlisedeploy"}) //awsutil.GetSession()
+	if err != nil {
+		log.Fatalln(err)
+	}
+
+	ec2svc := ec2.New(sess)
+
+	fmt.Printf("%v\n", garbageCollectEC2(ec2svc, "job-node-prod", &logger.StdOutLoggerForTest{}, 3))
+
+	// Output:
+	// <nil>
+}
+*/
+/*
 func Example_jobmanager_ec2Start() {
 	//region := "us-east-1"
 	//region := "ap-southeast-2"

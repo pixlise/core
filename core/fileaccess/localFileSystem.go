@@ -91,7 +91,7 @@ func (fs *FSAccess) ListObjects(rootPath string, prefix string) ([]string, error
 			// some kind of structs but enough for now
 			// Also note pathFound contains the root directory, so we chop it off
 			toSave := pathFound
-			if strings.HasPrefix(toSave, rootOnly) {
+			if len(rootOnly) > 0 && strings.HasPrefix(toSave, rootOnly) {
 				toSave = toSave[len(rootOnly)+1:]
 			}
 

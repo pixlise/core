@@ -23,6 +23,7 @@ package logger
 import (
 	"errors"
 	"fmt"
+	"time"
 )
 
 // LogLevel - log level type
@@ -62,6 +63,13 @@ func GetLogLevel(name string) (LogLevel, error) {
 	}
 
 	return LogDebug, errors.New("Invalid log level name: " + name)
+}
+
+func getTime() string {
+	now := time.Now()
+
+	// Standard YYYY-MM-DD HH:MM:SS format
+	return now.Format("2006-01-02 15:04:05")
 }
 
 // ILogger - Generic logger interface

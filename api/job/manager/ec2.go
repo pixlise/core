@@ -13,6 +13,7 @@ import (
 	"github.com/aws/aws-secretsmanager-caching-go/secretcache"
 	"github.com/pixlise/core/v4/api/dbCollections"
 	"github.com/pixlise/core/v4/api/job/jobnode"
+	"github.com/pixlise/core/v4/core/logger"
 	protos "github.com/pixlise/core/v4/generated-protos"
 	"go.mongodb.org/mongo-driver/bson"
 )
@@ -40,6 +41,11 @@ import (
 // New jobs t3.2xlarge, 4 cores/node: elapsed time 11:46 top showing 200%/container ?? (failed to combine at end quant-5ikkcvd8hes5yrzq missing node 8 output)
 // New jobs t3.2xlarge, 8 cores/node: elapsed time 13:31 top showing 100%/container (failed to combine at end quant-y52kwmyey35n0cu2 missing node 1 output)
 
+// After EstimateNodeCountChange:
+// t3.medium 2/node 4 elements as 50 jobs/25 nodes: 221 sec
+// t3.xlarge 4/node 4 elements as 50 jobs/13 nodes: 250 sec
+// t3.2xlarge 8/node 4 elements as 50 jobs/7 nodes: 270 sec
+
 // Called to start a job node
 func (jm *JobManager) startEC2JobNode(jobIds []string, awsKey string, awsSecret string, awsRegion string) ([]*string, error) {
 	if len(jobIds) <= 0 || len(jobIds) > int(jm.svcs.Config.Jobs.CoresPerNode) {
@@ -54,6 +60,10 @@ func (jm *JobManager) startEC2JobNode(jobIds []string, awsKey string, awsSecret 
 	}
 
 	jobIdListStr := strings.Join(jobIds, ",")
+	// Trim in case it's too long and AWS rejects our EC2 start
+	if len(jobIdListStr) > 255 {
+		jobIdListStr = jobIdListStr[0:255]
+	}
 
 	if jm.svcs.Config.Jobs.MaxNodeRunTimeSec < 60 {
 		return []*string{}, fmt.Errorf("Cannot start job node that runs for only %vsec", jm.svcs.Config.Jobs.MaxNodeRunTimeSec)
@@ -63,8 +73,9 @@ func (jm *JobManager) startEC2JobNode(jobIds []string, awsKey string, awsSecret 
 		return []*string{}, fmt.Errorf("JobNode AWS secret not set")
 	}
 
-	jobNodeInstanceName := fmt.Sprintf("job-node-%v", jm.svcs.Config.EnvironmentName)
+	jobNodeInstanceName := makeJobNodeName(jm.svcs.Config.EnvironmentName)
 
+	// We now assume the AMI has docker and libvips pre-installed so we only need our executable and can run@
 	startupScript := fmt.Sprintf(`#!/bin/bash
 set -e
 shutdown -h +%v
@@ -76,17 +87,6 @@ export AWS_REGION="%v"
 export AWS_DEFAULT_REGION="%v"
 export AWS_S3_US_EAST_1_REGIONAL_ENDPOINT="regional"
 
-echo "Setting up Docker..."
-# Update system packages
-dnf update -y
-
-# Install Docker
-dnf install -y docker
-
-# Start and enable Docker service
-systemctl start docker
-systemctl enable docker
-
 echo "Downloading job node..."
 mkdir /job-node
 cd /job-node
@@ -97,7 +97,9 @@ echo "Downloading global-bumdle.pem..."
 wget https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -O global-bundle.pem
 
 echo "Running job node..."
-./pixlise-job-node -bucket "%v" -jobContainer "%v" -mongoSecret "%v" -envName "%v" -maxRunTimeSec "%v" -jobs "%v"
+./pixlise-job-node -jobBucket "%v" -usersBucket "%v" -configBucket "%v" -datasetsBucket "%v" -jobContainer "%v" -mongoSecret "%v" -envName "%v" -maxRunTimeSec "%v" -jobs "%v"
+
+# TODO: save init log to bucket, eg like this - aws s3 cp /var/log/cloud-init-output.log s3://.../Nodes/
 
 echo "PIXLISE job node shutting down in 1 minute..."
 shutdown -h +1
@@ -108,6 +110,9 @@ shutdown -h +1
 		awsRegion, awsRegion,
 		jm.svcs.Config.Jobs.NodeS3Path,
 		jm.svcs.Config.PiquantJobsBucket,
+		jm.svcs.Config.UsersBucket,
+		jm.svcs.Config.ConfigBucket,
+		jm.svcs.Config.DatasetsBucket,
 		jm.svcs.Config.Jobs.RunnerDockerImage,
 		jm.svcs.Config.MongoSecret,
 		jm.svcs.Config.EnvironmentName,
@@ -158,6 +163,10 @@ shutdown -h +1
 	jm.startedNodeCount = jm.startedNodeCount + 1
 
 	return instances, err
+}
+
+func makeJobNodeName(envName string) string {
+	return fmt.Sprintf("job-node-%v", envName)
 }
 
 // Expects to find secret value JSON of the form:
@@ -280,25 +289,26 @@ func (jm *JobManager) startJobNodes(jobIds []string) error {
 		// yet started a job node thread, start one now
 		jm.svcs.Log.Debugf("  startJobNodes running in local mode, ensuring one job node thread is running...")
 
-		if jm.localJobNode != nil {
+		if jm.localJobNode == nil {
+			// Start a local one
+			jm.svcs.Log.Infof("  startJobNodes starting local job node")
+			jm.localJobNode = jobnode.CreateJobNode(
+				"local-job",
+				jm.svcs.Config.Jobs.RunnerDockerImage,
+				jm.svcs.Config.PiquantJobsBucket,
+				jm.svcs.Config.ConfigBucket,
+				jm.svcs.Config.UsersBucket,
+				jm.svcs.Config.DatasetsBucket,
+				jm.svcs.InstanceId,
+				jm.svcs.FS,
+				jm.svcs.MongoDB,
+				jm.svcs.Log,
+				jm.svcs.TimeStamper)
+		} else {
 			jm.svcs.Log.Infof("  startJobNodes skipped, already running a local one")
-			return nil
 		}
 
-		// Start a local one
-		jm.svcs.Log.Infof("  startJobNodes starting local job node")
-		jm.localJobNode = jobnode.CreateJobNode(
-			"local-job",
-			jm.svcs.Config.Jobs.RunnerDockerImage,
-			jm.svcs.Config.PiquantJobsBucket,
-			jm.svcs.InstanceId,
-			jm.svcs.FS,
-			jm.svcs.MongoDB,
-			jm.svcs.Log,
-			jm.svcs.TimeStamper)
-
 		jm.localJobNode.StartJobs(jobIds)
-
 		return nil
 	}
 
@@ -363,4 +373,74 @@ func (jm *JobManager) startJobNodes(jobIds []string) error {
 
 	jm.svcs.Log.Debugf("  %v nodes started.", len(jobsForNodes))
 	return nil
+}
+
+func (jm *JobManager) GarbageCollect() error {
+	// What do we call our instances that we create?
+	jobNodeInstanceName := makeJobNodeName(jm.svcs.Config.EnvironmentName)
+
+	// Add job manager garbage collection - clean up old nodes which have names started by us and are in stopped state?
+	// Delete EBS volumes too?
+	return garbageCollectEC2(jm.svcs.EC2, jobNodeInstanceName, jm.svcs.Log, 0)
+}
+
+func getInstanceName(instance *ec2.Instance) string {
+	if instance == nil {
+		return ""
+	}
+	for _, tag := range instance.Tags {
+		if aws.StringValue(tag.Key) == "Name" {
+			return aws.StringValue(tag.Value)
+		}
+	}
+	return ""
+}
+
+func garbageCollectEC2(ec2Svc *ec2.EC2, nodeName string, l logger.ILogger, maxNodes int) error {
+	l.Infof("Garbage collecting for EC2...")
+
+	// First, list ec2s
+	out, err := ec2Svc.DescribeInstances(&ec2.DescribeInstancesInput{
+		Filters: []*ec2.Filter{
+			{
+				Name:   aws.String("instance-state-name"),
+				Values: []*string{aws.String("stopped")},
+			},
+		},
+	})
+
+	if err != nil {
+		return err
+	}
+
+	l.Infof("Retrieved stopped instances. Checking what can be deleted...")
+
+	terminateIds := []*string{}
+	for _, r := range out.Reservations {
+		for _, i := range r.Instances {
+			if i != nil && i.InstanceId != nil && i.State.Code != nil &&
+				getInstanceName(i) == nodeName && *i.State.Code == 80 /* stopped */ {
+				// We found one that we should delete, do it now
+				l.Infof(" - Garbage collecting instance %v named %v, state %v", *i.InstanceId, getInstanceName(i), *i.State.Code)
+				terminateIds = append(terminateIds, i.InstanceId)
+
+				if maxNodes > 0 && len(terminateIds) >= maxNodes {
+					break
+				}
+			}
+		}
+
+		if maxNodes > 0 && len(terminateIds) >= maxNodes {
+			break
+		}
+	}
+
+	if len(terminateIds) <= 0 {
+		return nil
+	}
+
+	l.Infof("Terminating %v instances...", len(terminateIds))
+
+	_, err = ec2Svc.TerminateInstances(&ec2.TerminateInstancesInput{InstanceIds: terminateIds})
+	return err
 }
