@@ -90,14 +90,15 @@ jobs:
           echo "Copy AWS PEM for builds..."
           wget https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -O global-bundle.pem
           cp ./global-bundle.pem ./_out/
+          cp ./prebuilt-binaries/libvips.so.42.18.1 ./_out/libvips.so.42
         env:
           BUILD_VERSION: ${{ needs.version.outputs.version }}
       - name: Copy docker build related files
         run: |
           mkdir -p _out-docker
           cp ./Dockerfile ./_out-docker/
-          cp ./beam-tool/BGT ./_out-docker/
-          cp ./beam-tool/Geometry_PIXL_EM_Landing_25Jan2021.csv ./_out-docker/
+          cp ./prebuilt-binaries/beam-tool/BGT ./_out-docker/
+          cp ./prebuilt-binaries/beam-tool/Geometry_PIXL_EM_Landing_25Jan2021.csv ./_out-docker/
       - uses: actions/upload-artifact@v7
         with:
           name: generated-files
@@ -239,7 +240,8 @@ jobs:
         run: |
           cd _out
           mkdir -p dataimport integrationtest
-          zip -q dataimport/dataimport-linux-${{ needs.version.outputs.version }}.zip global-bundle.pem bootstrap
+
+          zip -q dataimport/dataimport-linux-${{ needs.version.outputs.version }}.zip global-bundle.pem libvips.so.42 ootstrap
           rm bootstrap
 
           mv pixlise-job-node pixlise-job-node-${{ needs.version.outputs.version }}
