@@ -93,6 +93,7 @@ jobs:
           cp ./global-bundle.pem ./_out/
           cp ./prebuilt-binaries/libvips.so.42.18.1 ./_out/libvips.so.42
           cp ./prebuilt-binaries/libexpat.so.1 ./_out/libexpat.so.1
+          cp ./prebuilt-binaries/libjpeg.so.62.3.0 ./_out/libjpeg.so.62
           echo "Completed build output directory:"
           ls -alh ./_out/
         env:
@@ -245,7 +246,7 @@ jobs:
           cd _out
           mkdir -p dataimport integrationtest
 
-          zip -q dataimport/dataimport-linux-${{ needs.version.outputs.version }}.zip global-bundle.pem libvips.so.42 libexpat.so.1 bootstrap
+          zip -q dataimport/dataimport-linux-${{ needs.version.outputs.version }}.zip global-bundle.pem libvips.so.42 libexpat.so.1 libjpeg.so.62 bootstrap
           rm bootstrap
 
           mv pixlise-job-node pixlise-job-node-${{ needs.version.outputs.version }}
