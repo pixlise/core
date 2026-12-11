@@ -92,6 +92,7 @@ jobs:
           wget https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -O global-bundle.pem
           cp ./global-bundle.pem ./_out/
           cp ./prebuilt-binaries/libvips.so.42.18.1 ./_out/libvips.so.42
+          cp ./prebuilt-binaries/libexpat.so.1 ./_out/libexpat.so.1
           echo "Completed build output directory:"
           ls -alh ./_out/
         env:
