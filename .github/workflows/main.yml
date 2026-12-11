@@ -245,7 +245,7 @@ jobs:
           cd _out
           mkdir -p dataimport integrationtest
 
-          zip -q dataimport/dataimport-linux-${{ needs.version.outputs.version }}.zip global-bundle.pem libvips.so.42 bootstrap
+          zip -q dataimport/dataimport-linux-${{ needs.version.outputs.version }}.zip global-bundle.pem libvips.so.42 libexpat.so.1 bootstrap
           rm bootstrap
 
           mv pixlise-job-node pixlise-job-node-${{ needs.version.outputs.version }}
