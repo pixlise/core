@@ -442,5 +442,8 @@ func garbageCollectEC2(ec2Svc *ec2.EC2, nodeName string, l logger.ILogger, maxNo
 	l.Infof("Terminating %v instances...", len(terminateIds))
 
 	_, err = ec2Svc.TerminateInstances(&ec2.TerminateInstancesInput{InstanceIds: terminateIds})
+	if err == nil {
+		l.Infof("Instances terminated successfully")
+	}
 	return err
 }

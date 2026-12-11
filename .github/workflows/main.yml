@@ -81,6 +81,7 @@ jobs:
 
       - name: Build executables
         run: |
+          rm -rf ./_out/*
           mkdir -p _out
           echo "Building executables for version: ${BUILD_VERSION}, sha: ${GITHUB_SHA}..."
           GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v4/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v4/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/pixlise-api-linux ./internal/api
@@ -91,6 +92,8 @@ jobs:
           wget https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -O global-bundle.pem
           cp ./global-bundle.pem ./_out/
           cp ./prebuilt-binaries/libvips.so.42.18.1 ./_out/libvips.so.42
+          echo "Completed build output directory:"
+          ls -alh ./_out/
         env:
           BUILD_VERSION: ${{ needs.version.outputs.version }}
       - name: Copy docker build related files
@@ -241,7 +244,7 @@ jobs:
           cd _out
           mkdir -p dataimport integrationtest
 
-          zip -q dataimport/dataimport-linux-${{ needs.version.outputs.version }}.zip global-bundle.pem libvips.so.42 ootstrap
+          zip -q dataimport/dataimport-linux-${{ needs.version.outputs.version }}.zip global-bundle.pem libvips.so.42 bootstrap
           rm bootstrap
 
           mv pixlise-job-node pixlise-job-node-${{ needs.version.outputs.version }}
