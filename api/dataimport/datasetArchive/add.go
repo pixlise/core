@@ -48,7 +48,7 @@ func AddToDatasetArchive(remoteFS fileaccess.FileAccess, log logger.ILogger, dat
 		// If the file is confirmed to exist already, we don't write it to the archive and processing should stop (we return exists flag out of here)
 		err = remoteFS.CopyObject(sourceBucket, sourceFilePath, datasetBucket, writePath)
 		if err != nil {
-			err = fmt.Errorf("Failed to archive incoming file: \"s3://%v/%v\"", sourceBucket, sourceFilePath)
+			err = fmt.Errorf("Failed to archive incoming file: \"s3://%v/%v\". Error: %v", sourceBucket, sourceFilePath, err)
 		}
 	}
 
