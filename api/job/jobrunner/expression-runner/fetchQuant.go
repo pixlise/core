@@ -57,7 +57,7 @@ func (e *expressionRunner) fetchQuant() error {
 	e.quantData = quantData
 
 	// Pre-compute some lookup stuff
-	e.pureElementColumnLookup, e.elementColumns = buildPureElementLookup(quantData.Labels)
+	e.pureElementColumnLookup, e.elementColumns = buildPureElementLookup(quantData.Labels, e.GetPTable())
 
 	// Find average calibration
 	evStartPos := slices.Index(quantData.Labels, "eVstart")
@@ -111,7 +111,7 @@ func (e *expressionRunner) getQuantColIndex(dataLabel string) (int, *float64) {
 					// Following the above examples, this should become SiO2
 					oxideOrCarbonate := calcFrom[0:sepIdx]
 
-					elemState := PTable.GetElementOxidationState(oxideOrCarbonate)
+					elemState := e.GetPTable().GetElementOxidationState(oxideOrCarbonate)
 					if elemState != nil && !elemState.IsElement {
 						toElemConvert = &elemState.ConversionToElementWeightPct
 					}

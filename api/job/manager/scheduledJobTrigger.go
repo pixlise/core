@@ -100,7 +100,7 @@ func (jm *JobManager) getProcessedJobParams(names []string, job *protos.Schedule
 					// Form the element list here
 					elemList := map[string]bool{}
 					for _, z := range item.Lines {
-						elem := expressionrunner.PTable.GetSymbol(int(z.Z))
+						elem := expressionrunner.GetPTableStatic(jm.svcs).GetSymbol(int(z.Z))
 						if len(elem) <= 0 {
 							return result, fmt.Errorf("Element set \"%v\" for job parameter: %v has unknown element: %v", suffix, name, z.Z)
 						}
@@ -223,6 +223,9 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 
 		jm.svcs.Log.Infof("RunScheduledJob submitting expression job %v...", job.Id)
 		jobStatus, err = jm.SubmitExpressionJob(scanId, params["quantId"], params["expressionId"], roiId, cacheKey, nil, nil)
+		if err != nil {
+			return "", err
+		}
 		return jobStatus.JobId, err
 	} else if job.JobType == protos.JobType_JT_RUN_QUANT {
 		if scan == nil {
@@ -234,6 +237,8 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 		if err != nil {
 			return "", err
 		}
+
+		jm.svcs.Log.Infof("Running Quant job with params: %+v\n", params)
 
 		scanId := params["scanId"]
 
@@ -264,6 +269,9 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 
 		jm.svcs.Log.Infof("RunScheduledJob submitting quant job %v...", job.Id)
 		jobStatus, err = jm.SubmitQuantJob(createParams, nil, nil)
+		if err != nil {
+			return "", err
+		}
 		return jobStatus.JobId, err
 	} else if job.JobType == protos.JobType_JT_RUN_PYTHON_SCRIPT {
 		// Get parameters
@@ -280,6 +288,9 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 
 		jm.svcs.Log.Infof("RunScheduledJob submitting python job %v...", job.Id)
 		jobStatus, err = jm.SubmitPythonJob(params["repositoryId"], params[jobrunner.ArgBranchName], params[jobrunner.ArgExecFileName], params["scanId"], params["quantId"], params["clientAuthId"], nil, nil)
+		if err != nil {
+			return "", err
+		}
 		return jobStatus.JobId, err
 	}
 
