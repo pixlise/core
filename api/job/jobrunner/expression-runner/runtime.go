@@ -11,6 +11,7 @@ import (
 
 	"github.com/pixlise/core/v4/api/dbCollections"
 	"github.com/pixlise/core/v4/core/client"
+	"github.com/pixlise/core/v4/core/periodictable"
 	"github.com/pixlise/core/v4/core/scan"
 	"github.com/pixlise/core/v4/core/utils"
 	protos "github.com/pixlise/core/v4/generated-protos"
@@ -55,7 +56,7 @@ func getContext(L *lua.LState) *expressionRunner {
 	return getExpressionContext(int(ctxId.(lua.LNumber)))
 }
 
-func convertToMmol(formula string, values PMCDataValues) PMCDataValues {
+func convertToMmol(formula string, values PMCDataValues, periodicTable *periodictable.PeriodicTableDB) PMCDataValues {
 	result := []PMCDataValue{}
 
 	conversion := float64(1)
@@ -80,7 +81,7 @@ func convertToMmol(formula string, values PMCDataValues) PMCDataValues {
 	// We are dealing with a "total" quantification of something, eg FeO, so here we just treat it like the element being quantified!
 	formula = strings.TrimSuffix(formula, "-T")
 
-	mass := PTable.GetMolecularMass(formula)
+	mass := periodicTable.GetMolecularMass(formula)
 	if mass > 0 {
 		// Success parsing it, work out the conversion factor:
 		// This came from an email from Joel Hurowitz:
@@ -169,7 +170,7 @@ func element(L *lua.LState) int { // args(symbol, column, detector)
 	}
 
 	if asMmol {
-		result = convertToMmol(symbol, result)
+		result = convertToMmol(symbol, result, e.GetPTable())
 	}
 
 	L.Push(makeLuaTable(result))
@@ -869,7 +870,7 @@ func atomicMass(L *lua.LState) int { // args(k)
 
 	e.funcPrintArgs("atomicMass", symbol)
 
-	mass := PTable.GetMolecularMass(symbol)
+	mass := e.GetPTable().GetMolecularMass(symbol)
 	L.Push(lua.LNumber(mass))
 	return 1
 }
