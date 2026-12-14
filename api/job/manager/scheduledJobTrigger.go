@@ -235,6 +235,8 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 			return "", err
 		}
 
+		jm.svcs.Log.Infof("Running Quant job with params: %+v\n", params)
+
 		scanId := params["scanId"]
 
 		// Get the list of PMCs to quantify
