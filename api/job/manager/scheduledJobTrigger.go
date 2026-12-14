@@ -100,7 +100,7 @@ func (jm *JobManager) getProcessedJobParams(names []string, job *protos.Schedule
 					// Form the element list here
 					elemList := map[string]bool{}
 					for _, z := range item.Lines {
-						elem := expressionrunner.PTable.GetSymbol(int(z.Z))
+						elem := expressionrunner.GetPTableStatic(jm.svcs).GetSymbol(int(z.Z))
 						if len(elem) <= 0 {
 							return result, fmt.Errorf("Element set \"%v\" for job parameter: %v has unknown element: %v", suffix, name, z.Z)
 						}

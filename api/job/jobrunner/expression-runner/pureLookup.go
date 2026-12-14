@@ -3,11 +3,12 @@ package expressionrunner
 import (
 	"strings"
 
+	"github.com/pixlise/core/v4/core/periodictable"
 	"github.com/pixlise/core/v4/core/utils"
 )
 
 // Returns pureElementColumnLookup, elementColumns
-func buildPureElementLookup(quantLabels []string) (map[string]string, map[string][]string) {
+func buildPureElementLookup(quantLabels []string, periodicTable *periodictable.PeriodicTableDB) (map[string]string, map[string][]string) {
 	pureElementColumnLookup := map[string]string{}
 	elementColumns := map[string][]string{}
 
@@ -36,7 +37,7 @@ func buildPureElementLookup(quantLabels []string) (map[string]string, map[string
 		if utils.ItemInSlice("%", colTypes) {
 			// If we have a weight % column, and it's not an element, but a carbonate/oxide, we need to add
 			// just weight % for the element
-			elemState := PTable.GetElementOxidationState(elem)
+			elemState := periodicTable.GetElementOxidationState(elem)
 			if elemState != nil && !elemState.IsElement {
 				elementColumns[elemState.Element] = []string{"%"}
 

@@ -176,7 +176,7 @@ type expressionRunner struct {
 
 // For now this is the only thing in our code that requires the periodic table
 // If this changes, this probably needs to be put into services.APIServices
-var PTable *periodictable.PeriodicTableDB
+var pTable *periodictable.PeriodicTableDB
 
 func makeExpressionRunner(expressionId string, scanId string, quantId string, minimalSvcs *services.APIServices) (*expressionRunner, error) {
 	runner := &expressionRunner{
@@ -191,10 +191,22 @@ func makeExpressionRunner(expressionId string, scanId string, quantId string, mi
 		manualPeaks:             map[string]*protos.ManualDiffractionPeak{},
 	}
 
-	if PTable == nil {
-		PTable = periodictable.MakePeriodicTable(minimalSvcs.Log)
+	if pTable == nil {
+		pTable = periodictable.MakePeriodicTable(minimalSvcs.Log)
 	}
 	return runner, nil
+}
+
+func GetPTableStatic(minimalSvcs *services.APIServices) *periodictable.PeriodicTableDB {
+	if pTable == nil {
+		pTable = periodictable.MakePeriodicTable(minimalSvcs.Log)
+	}
+	return pTable
+}
+
+func (e *expressionRunner) GetPTable() *periodictable.PeriodicTableDB {
+	// If expressionRunner has been created already, assume pTable is available
+	return pTable
 }
 
 func (e *expressionRunner) Run(luaSourceCode string) (*PMCDataValues, error) {
