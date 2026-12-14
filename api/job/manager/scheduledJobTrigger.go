@@ -223,6 +223,9 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 
 		jm.svcs.Log.Infof("RunScheduledJob submitting expression job %v...", job.Id)
 		jobStatus, err = jm.SubmitExpressionJob(scanId, params["quantId"], params["expressionId"], roiId, cacheKey, nil, nil)
+		if err != nil {
+			return "", err
+		}
 		return jobStatus.JobId, err
 	} else if job.JobType == protos.JobType_JT_RUN_QUANT {
 		if scan == nil {
@@ -266,6 +269,9 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 
 		jm.svcs.Log.Infof("RunScheduledJob submitting quant job %v...", job.Id)
 		jobStatus, err = jm.SubmitQuantJob(createParams, nil, nil)
+		if err != nil {
+			return "", err
+		}
 		return jobStatus.JobId, err
 	} else if job.JobType == protos.JobType_JT_RUN_PYTHON_SCRIPT {
 		// Get parameters
@@ -282,6 +288,9 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 
 		jm.svcs.Log.Infof("RunScheduledJob submitting python job %v...", job.Id)
 		jobStatus, err = jm.SubmitPythonJob(params["repositoryId"], params[jobrunner.ArgBranchName], params[jobrunner.ArgExecFileName], params["scanId"], params["quantId"], params["clientAuthId"], nil, nil)
+		if err != nil {
+			return "", err
+		}
 		return jobStatus.JobId, err
 	}
 

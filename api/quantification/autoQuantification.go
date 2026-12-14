@@ -129,16 +129,49 @@ func getExistingAutoQuants(scanId string, allNames []string, mongoDB *mongo.Data
 }
 
 func ReadQuantifiablePMCs(exprPB *protos.Experiment, scanId string, logger logger.ILogger) ([]int32, error) {
+	readTypeIdx := -1
+	for _, l := range exprPB.MetaLabels {
+		if l == "READTYPE" {
+			break
+		}
+		readTypeIdx = readTypeIdx + 1
+	}
+
+	if readTypeIdx < 0 {
+		return []int32{}, fmt.Errorf("Failed to find meta label index for READTYPE")
+	}
+
 	pmcs := []int32{}
 
 	for _, loc := range exprPB.Locations {
 		pmc, err := strconv.Atoi(loc.Id)
 		if err != nil {
-			logger.Errorf("AutoQuant: Failed to read PMC %v from scan %v. Skipping...", loc.Id, scanId)
+			logger.Errorf("ReadQuantifiablePMCs: Failed to read PMC %v from scan %v. Skipping...", loc.Id, scanId)
 			continue
 		}
 
-		if len(loc.PseudoIntensities) > 0 && len(loc.PseudoIntensities[0].ElementIntensities) > 0 {
+		// Was using this as short-hand to figuring out if there are normal spectra in this PMC
+		// but this failed quickly when we got a partial down-link without pseudo-intensities but
+		// spectra are somehow down!
+		quantable := false
+		//if len(loc.PseudoIntensities) > 0 && len(loc.PseudoIntensities[0].ElementIntensities) > 0 {
+		//	quantable = true
+		//}
+
+		for _, det := range loc.Detectors {
+			for _, meta := range det.Meta {
+				if meta.LabelIdx == int32(readTypeIdx) && meta.Svalue == "Normal" {
+					quantable = true
+					break
+				}
+			}
+
+			if quantable {
+				break
+			}
+		}
+
+		if quantable {
 			// We have quantifiable data for this
 			pmcs = append(pmcs, int32(pmc))
 		}
