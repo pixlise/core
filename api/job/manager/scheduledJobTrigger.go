@@ -248,10 +248,12 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 			return "", fmt.Errorf("AutoQuant failed to read scan %v to determine PMC list: %v", scanId, err)
 		}
 
-		pmcs, err := quantification.ReadQuantifiablePMCs(exprPB, scanId, jm.svcs.Log)
+		pmcs, err := quantification.ReadQuantifiablePMCs(exprPB, scanId, false, jm.svcs.Log)
 		if err != nil {
 			return "", fmt.Errorf("Failed to read PMCs from %v: %v", scanId, err)
 		}
+
+		jm.svcs.Log.Infof("Running Quant PMC list has: %v items\n", len(pmcs))
 
 		createParams := &protos.QuantCreateParams{
 			Command:        "map",
