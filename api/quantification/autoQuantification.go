@@ -64,7 +64,7 @@ func RunAutoQuantifications(scanId string, svcs *services.APIServices, onlyIfNot
 		return
 	}
 
-	pmcs, err := ReadQuantifiablePMCs(exprPB, scanId, svcs.Log)
+	pmcs, err := ReadQuantifiablePMCs(exprPB, scanId, true, svcs.Log)
 	if err != nil {
 		svcs.Log.Errorf("%v", scanId, err)
 		return
@@ -128,13 +128,13 @@ func getExistingAutoQuants(scanId string, allNames []string, mongoDB *mongo.Data
 	return existingNames, nil
 }
 
-func ReadQuantifiablePMCs(exprPB *protos.Experiment, scanId string, logger logger.ILogger) ([]int32, error) {
+func ReadQuantifiablePMCs(exprPB *protos.Experiment, scanId string, onlyCheckPseudo bool, logger logger.ILogger) ([]int32, error) {
 	readTypeIdx := -1
-	for _, l := range exprPB.MetaLabels {
+	for c, l := range exprPB.MetaLabels {
 		if l == "READTYPE" {
+			readTypeIdx = c
 			break
 		}
-		readTypeIdx = readTypeIdx + 1
 	}
 
 	if readTypeIdx < 0 {
@@ -154,20 +154,22 @@ func ReadQuantifiablePMCs(exprPB *protos.Experiment, scanId string, logger logge
 		// but this failed quickly when we got a partial down-link without pseudo-intensities but
 		// spectra are somehow down!
 		quantable := false
-		//if len(loc.PseudoIntensities) > 0 && len(loc.PseudoIntensities[0].ElementIntensities) > 0 {
-		//	quantable = true
-		//}
+		if len(loc.PseudoIntensities) > 0 && len(loc.PseudoIntensities[0].ElementIntensities) > 0 {
+			quantable = true
+		} else if !onlyCheckPseudo {
+			for _, det := range loc.Detectors {
+				for _, meta := range det.Meta {
+					if meta.LabelIdx == int32(readTypeIdx) {
+						if meta.Svalue == "Normal" || meta.Ivalue == int32(protos.SpectrumType_SPECTRUM_NORMAL) {
+							quantable = true
+							break
+						}
+					}
+				}
 
-		for _, det := range loc.Detectors {
-			for _, meta := range det.Meta {
-				if meta.LabelIdx == int32(readTypeIdx) && meta.Svalue == "Normal" {
-					quantable = true
+				if quantable {
 					break
 				}
-			}
-
-			if quantable {
-				break
 			}
 		}
 
