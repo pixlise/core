@@ -37,7 +37,8 @@ import (
 	"github.com/pixlise/core/v5/core/logger"
 	"github.com/pixlise/core/v5/core/scan"
 	protos "github.com/pixlise/core/v5/generated-protos"
-	diffractionDetector "github.com/pixlise/diffraction-peak-detection/v2/detection"
+
+	//diffractionDetector "github.com/pixlise/diffraction-peak-detection/v2/detection"
 	"go.mongodb.org/mongo-driver/mongo"
 	"google.golang.org/protobuf/proto"
 )
@@ -268,27 +269,27 @@ func createPeakDiffractionDB(datasetPath string, savepath string, jobLog logger.
 	}
 
 	jobLog.Infof("  Opened %v, got RTT: %v, title: \"%v\". Scanning for diffraction peaks...", datasetPath, protoParsed.Rtt, protoParsed.Title)
-
-	datasetPeaks, err := diffractionDetector.ScanDataset(protoParsed)
-	if err != nil {
-		jobLog.Errorf("Error Encoundered During Scanning: %v", err)
-		return err
-	}
-
-	jobLog.Infof("  Completed scan successfully")
-
-	if savepath != "" {
-		jobLog.Infof("  Saving diffraction db file: %v", savepath)
-		diffractionPB := diffractionDetector.BuildDiffractionProtobuf(protoParsed, datasetPeaks)
-		err := diffractionDetector.SaveDiffractionProtobuf(diffractionPB, savepath)
+	/*
+		datasetPeaks, err := diffractionDetector.ScanDataset(protoParsed)
 		if err != nil {
-			jobLog.Errorf("Error Encoundered During Saving: %v", err)
+			jobLog.Errorf("Error Encoundered During Scanning: %v", err)
 			return err
 		}
 
-		jobLog.Infof("  Diffraction db saved successfully")
-	}
+		jobLog.Infof("  Completed scan successfully")
 
+		if savepath != "" {
+			jobLog.Infof("  Saving diffraction db file: %v", savepath)
+			diffractionPB := diffractionDetector.BuildDiffractionProtobuf(protoParsed, datasetPeaks)
+			err := diffractionDetector.SaveDiffractionProtobuf(diffractionPB, savepath)
+			if err != nil {
+				jobLog.Errorf("Error Encoundered During Saving: %v", err)
+				return err
+			}
+
+			jobLog.Infof("  Diffraction db saved successfully")
+		}
+	*/
 	return nil
 }
 
