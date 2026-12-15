@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/utils"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/utils"
 )
 
 // Downloads the repository and returns:

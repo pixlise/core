@@ -12,11 +12,11 @@ import (
 	"github.com/mongodb/mongo-tools/common/log"
 	"github.com/mongodb/mongo-tools/common/options"
 	"github.com/mongodb/mongo-tools/mongodump"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/mongoDBConnection"
-	"github.com/pixlise/core/v4/core/utils"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/mongoDBConnection"
+	"github.com/pixlise/core/v5/core/utils"
 )
 
 func BackupDB(dbName string, s3Bucket string, s3Path string, zipDBFiles bool, svcs *services.APIServices) error {

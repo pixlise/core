@@ -20,8 +20,8 @@ package pixlidspipeline
 import (
 	"fmt"
 
-	"github.com/pixlise/core/v4/core/gdsfilename"
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/core/gdsfilename"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 func Example_getByLowestSCLK() {

@@ -30,12 +30,12 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go/aws/session"
 	"github.com/aws/aws-sdk-go/service/cloudwatchlogs"
-	"github.com/pixlise/core/v4/api/dataimport"
-	"github.com/pixlise/core/v4/core/awsutil"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/mongoDBConnection"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dataimport"
+	"github.com/pixlise/core/v5/core/awsutil"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/mongoDBConnection"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 

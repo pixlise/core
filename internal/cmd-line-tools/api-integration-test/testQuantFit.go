@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/pixlise/core/v4/core/client"
-	"github.com/pixlise/core/v4/core/wstestlib"
+	"github.com/pixlise/core/v5/core/client"
+	"github.com/pixlise/core/v5/core/wstestlib"
 )
 
 func testQuantFit(apiHost string) {

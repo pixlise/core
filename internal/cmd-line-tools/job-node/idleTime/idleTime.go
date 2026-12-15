@@ -1,7 +1,7 @@
 package idleTime
 
 import (
-	"github.com/pixlise/core/v4/core/timestamper"
+	"github.com/pixlise/core/v5/core/timestamper"
 )
 
 // Checks if the idle time is past the threshold allowed. In other words

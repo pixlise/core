@@ -25,10 +25,10 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/notificationSender"
-	"github.com/pixlise/core/v4/core/client"
-	"github.com/pixlise/core/v4/core/wstestlib"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/notificationSender"
+	"github.com/pixlise/core/v5/core/client"
+	"github.com/pixlise/core/v5/core/wstestlib"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"google.golang.org/protobuf/encoding/protojson"
 )
 

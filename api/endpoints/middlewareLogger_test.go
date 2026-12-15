@@ -10,12 +10,12 @@ import (
 
 	"github.com/aws/aws-sdk-go/aws"
 	"github.com/aws/aws-sdk-go/service/s3"
-	"github.com/pixlise/core/v4/api/services/servicesMock"
-	"github.com/pixlise/core/v4/core/awsutil"
-	"github.com/pixlise/core/v4/core/idgen"
-	"github.com/pixlise/core/v4/core/jwtparser"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/timestamper"
+	"github.com/pixlise/core/v5/api/services/servicesMock"
+	"github.com/pixlise/core/v5/core/awsutil"
+	"github.com/pixlise/core/v5/core/idgen"
+	"github.com/pixlise/core/v5/core/jwtparser"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/timestamper"
 )
 
 func Test_testLoggingDebug(t *testing.T) {

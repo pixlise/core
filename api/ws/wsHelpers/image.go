@@ -4,8 +4,8 @@ import (
 	"path"
 	"sort"
 
-	"github.com/pixlise/core/v4/core/gdsfilename"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/core/gdsfilename"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )

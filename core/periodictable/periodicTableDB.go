@@ -3,7 +3,7 @@ package periodictable
 import (
 	"strconv"
 
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 type PeriodicTableItem struct {

@@ -11,10 +11,10 @@ import (
 	"github.com/aws/aws-sdk-go/service/ec2"
 	"github.com/aws/aws-sdk-go/service/secretsmanager"
 	"github.com/aws/aws-secretsmanager-caching-go/secretcache"
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/api/job/jobnode"
-	"github.com/pixlise/core/v4/core/logger"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/api/job/jobnode"
+	"github.com/pixlise/core/v5/core/logger"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/bson"
 )
 

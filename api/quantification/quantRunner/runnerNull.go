@@ -22,9 +22,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/core/logger"
 
-	"github.com/pixlise/core/v4/api/config"
+	"github.com/pixlise/core/v5/api/config"
 )
 
 ///////////////////////////////////////////////////////////////////////////////////////////

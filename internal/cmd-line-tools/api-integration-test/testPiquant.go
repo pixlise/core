@@ -4,9 +4,9 @@ import (
 	"context"
 	"log"
 
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/core/client"
-	"github.com/pixlise/core/v4/core/wstestlib"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/core/client"
+	"github.com/pixlise/core/v5/core/wstestlib"
 )
 
 func testPiquantMsgs(apiHost string) {

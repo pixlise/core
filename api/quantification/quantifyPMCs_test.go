@@ -7,9 +7,9 @@ import (
 
 	"github.com/aws/aws-sdk-go/aws"
 	"github.com/aws/aws-sdk-go/service/s3"
-	"github.com/pixlise/core/v4/api/services/servicesMock"
-	"github.com/pixlise/core/v4/core/awsutil"
-	"github.com/pixlise/core/v4/core/fileaccess"
+	"github.com/pixlise/core/v5/api/services/servicesMock"
+	"github.com/pixlise/core/v5/core/awsutil"
+	"github.com/pixlise/core/v5/core/fileaccess"
 )
 
 func Example_makeQuantJobPMCLists() {

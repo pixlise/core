@@ -4,8 +4,8 @@ import (
 	"fmt"
 
 	"github.com/olahol/melody"
-	"github.com/pixlise/core/v4/api/services"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/services"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func completePythonScript(jg *protos.JobGroupConfig, lastJobStatus *protos.JobStatus, session *melody.Session, svcs *services.APIServices) (*protos.JobStatus, error) {

@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	brukerreader "github.com/pixlise/core/v4/api/dataimport/internal/converters/bruker/bruker-reader"
-	"github.com/pixlise/core/v4/core/fileaccess"
+	brukerreader "github.com/pixlise/core/v5/api/dataimport/internal/converters/bruker/bruker-reader"
+	"github.com/pixlise/core/v5/core/fileaccess"
 )
 
 func getBCFFile(importPath string) string {

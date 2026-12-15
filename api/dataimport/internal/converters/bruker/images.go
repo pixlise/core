@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"reflect"
 
-	brukerreader "github.com/pixlise/core/v4/api/dataimport/internal/converters/bruker/bruker-reader"
-	"github.com/pixlise/core/v4/api/dataimport/internal/dataConvertModels"
-	"github.com/pixlise/core/v4/core/imageedit"
+	brukerreader "github.com/pixlise/core/v5/api/dataimport/internal/converters/bruker/bruker-reader"
+	"github.com/pixlise/core/v5/api/dataimport/internal/dataConvertModels"
+	"github.com/pixlise/core/v5/core/imageedit"
 )
 
 func (b Bruker) readImage(suffix string, importPath string, item *brukerreader.HspyItem) (string, int, int, int, error) {

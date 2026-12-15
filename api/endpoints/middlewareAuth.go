@@ -22,9 +22,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/permission"
-	"github.com/pixlise/core/v4/core/jwtparser"
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/api/permission"
+	"github.com/pixlise/core/v5/core/jwtparser"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////

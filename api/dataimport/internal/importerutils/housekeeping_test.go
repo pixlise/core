@@ -21,7 +21,7 @@ import (
 	"fmt"
 	"sort"
 
-	protos "github.com/pixlise/core/v4/generated-protos"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func Example_scanHousekeepingData() {

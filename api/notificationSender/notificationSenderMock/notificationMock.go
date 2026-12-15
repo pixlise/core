@@ -3,7 +3,7 @@ package notificationSenderMock
 import (
 	"fmt"
 
-	protos "github.com/pixlise/core/v4/generated-protos"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 // For testing, this "implementation" simply printf's each call so we can capture it in Example test Output blocks

@@ -3,8 +3,8 @@ package jobconfig
 import (
 	"fmt"
 
-	"github.com/pixlise/core/v4/core/utils"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/core/utils"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func FlattenJobConfig(c *protos.JobConfig, nodeIndex uint) *protos.JobConfig {

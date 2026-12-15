@@ -5,9 +5,9 @@ import (
 	"log"
 	"strings"
 
-	"github.com/pixlise/core/v4/core/client"
-	"github.com/pixlise/core/v4/core/wstestlib"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/core/client"
+	"github.com/pixlise/core/v5/core/wstestlib"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func testQuantGetListDelete(apiHost string) {

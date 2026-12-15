@@ -3,7 +3,7 @@ package servicesMock
 import (
 	"net/http"
 
-	"github.com/pixlise/core/v4/core/jwtparser"
+	"github.com/pixlise/core/v5/core/jwtparser"
 )
 
 type MockJWTReader struct {

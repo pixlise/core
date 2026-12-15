@@ -1,6 +1,6 @@
 package scan
 
-import protos "github.com/pixlise/core/v4/generated-protos"
+import protos "github.com/pixlise/core/v5/generated-protos"
 
 func ReadXYZ(exprPB *protos.Experiment, indexes []uint32) []*protos.Coordinate3D {
 	beams := []*protos.Coordinate3D{}
