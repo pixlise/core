@@ -25,9 +25,9 @@ import (
 	"fmt"
 	"path"
 
-	"github.com/pixlise/core/v4/api/filepaths"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/api/filepaths"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 func AddToDatasetArchive(remoteFS fileaccess.FileAccess, log logger.ILogger, datasetBucket string, sourceBucket string, sourceFilePath string) (bool, error) {

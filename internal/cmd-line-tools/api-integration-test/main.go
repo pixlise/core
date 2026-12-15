@@ -28,12 +28,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/core/awsutil"
-	"github.com/pixlise/core/v4/core/client"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/wstestlib"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/core/awsutil"
+	"github.com/pixlise/core/v5/core/client"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/wstestlib"
 )
 
 var auth0Params client.Auth0Info

@@ -20,8 +20,8 @@ package jplbreadboard
 import (
 	"fmt"
 
-	"github.com/pixlise/core/v4/api/dataimport/internal/dataConvertModels"
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/api/dataimport/internal/dataConvertModels"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 func Example_getMSASeqNo() {

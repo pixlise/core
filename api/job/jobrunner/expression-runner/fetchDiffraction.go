@@ -3,8 +3,8 @@ package expressionrunner
 import (
 	"fmt"
 
-	"github.com/pixlise/core/v4/api/ws/wsHelpers"
-	"github.com/pixlise/core/v4/core/client"
+	"github.com/pixlise/core/v5/api/ws/wsHelpers"
+	"github.com/pixlise/core/v5/core/client"
 )
 
 // var DiffractionStatusUnspecified = "unspecified"

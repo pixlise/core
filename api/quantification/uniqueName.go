@@ -1,8 +1,8 @@
 package quantification
 
 import (
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/api/sessionuser"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/api/sessionuser"
 )
 
 func checkQuantificationNameExists(name string, scanId string, svcs *services.APIServices, sessUser sessionuser.SessionUser) bool {

@@ -6,11 +6,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/indexcompression"
-	"github.com/pixlise/core/v4/core/utils"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/indexcompression"
+	"github.com/pixlise/core/v5/core/utils"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 

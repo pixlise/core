@@ -84,10 +84,10 @@ jobs:
           rm -rf ./_out/*
           mkdir -p _out
           echo "Building executables for version: ${BUILD_VERSION}, sha: ${GITHUB_SHA}..."
-          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v4/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v4/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/pixlise-api-linux ./internal/api
-          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v4/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v4/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/api-integration-test ./internal/cmd-line-tools/api-integration-test
-          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v4/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v4/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/bootstrap ./internal/lambdas/data-import
-          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v4/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v4/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/pixlise-job-node ./internal/cmd-line-tools/job-node
+          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v5/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v5/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/pixlise-api-linux ./internal/api
+          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v5/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v5/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/api-integration-test ./internal/cmd-line-tools/api-integration-test
+          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v5/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v5/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/bootstrap ./internal/lambdas/data-import
+          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v5/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v5/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/pixlise-job-node ./internal/cmd-line-tools/job-node
           echo "Copy AWS PEM for builds..."
           wget https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -O global-bundle.pem
           cp ./global-bundle.pem ./_out/

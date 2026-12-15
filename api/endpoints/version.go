@@ -20,11 +20,11 @@ package endpoints
 import (
 	"strings"
 
-	"github.com/pixlise/core/v4/api/piquant"
-	apiRouter "github.com/pixlise/core/v4/api/router"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/core/utils"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/piquant"
+	apiRouter "github.com/pixlise/core/v5/api/router"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/core/utils"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////

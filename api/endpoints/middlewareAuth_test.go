@@ -20,7 +20,7 @@ package endpoints
 import (
 	"fmt"
 
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 func Example_isMatch() {

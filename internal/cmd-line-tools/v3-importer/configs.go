@@ -1,6 +1,6 @@
 package main
 
-import "github.com/pixlise/core/v4/core/fileaccess"
+import "github.com/pixlise/core/v5/core/fileaccess"
 
 func migrateConfigs(srcConfigBucket string, destConfigBucket string, fs fileaccess.FileAccess) {
 	// New PIXLISE only requires these:

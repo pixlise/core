@@ -5,7 +5,7 @@ import (
 	"log"
 	"sync"
 
-	"github.com/pixlise/core/v4/core/utils"
+	"github.com/pixlise/core/v5/core/utils"
 )
 
 type importTask struct {

@@ -22,7 +22,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/pixlise/core/v4/vips"
+	"github.com/pixlise/core/v5/vips"
 )
 
 func TestTiffLoading(t *testing.T) {

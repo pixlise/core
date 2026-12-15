@@ -1,4 +1,4 @@
-module github.com/pixlise/core/v4
+module github.com/pixlise/core/v5
 
 go 1.24.3
 

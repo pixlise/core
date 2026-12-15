@@ -25,13 +25,13 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	dataImportHelpers "github.com/pixlise/core/v4/api/dataimport/dataimportHelpers"
-	"github.com/pixlise/core/v4/api/dataimport/internal/dataConvertModels"
-	"github.com/pixlise/core/v4/api/dataimport/internal/importerutils"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/gdsfilename"
-	"github.com/pixlise/core/v4/core/logger"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	dataImportHelpers "github.com/pixlise/core/v5/api/dataimport/dataimportHelpers"
+	"github.com/pixlise/core/v5/api/dataimport/internal/dataConvertModels"
+	"github.com/pixlise/core/v5/api/dataimport/internal/importerutils"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/gdsfilename"
+	"github.com/pixlise/core/v5/core/logger"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 // These are structured differently to test data-sets in our test-data repo. One can be found in test-data called FM-cal-target-crosshair

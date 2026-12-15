@@ -3,7 +3,7 @@ package expressionrunner
 import (
 	"fmt"
 
-	"github.com/pixlise/core/v4/core/scan"
+	"github.com/pixlise/core/v5/core/scan"
 )
 
 type PMCDataValue struct {

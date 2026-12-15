@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strconv"
 
-	protos "github.com/pixlise/core/v4/generated-protos"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 var RoughnessItemThreshold = float32(0.16)

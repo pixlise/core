@@ -21,8 +21,8 @@ import (
 	"archive/zip"
 	"fmt"
 
-	"github.com/pixlise/core/v4/api/dataimport/sdfToRSI"
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/api/dataimport/sdfToRSI"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 // Trigger for a manual dataset regeneration (user clicks save button on dataset edit page)

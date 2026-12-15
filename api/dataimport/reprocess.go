@@ -27,10 +27,10 @@ import (
 
 	"github.com/aws/aws-sdk-go/aws"
 	"github.com/aws/aws-sdk-go/service/sns"
-	"github.com/pixlise/core/v4/api/dataimport/datasetArchive"
-	"github.com/pixlise/core/v4/core/awsutil"
-	"github.com/pixlise/core/v4/core/errorwithstatus"
-	"github.com/pixlise/core/v4/core/utils"
+	"github.com/pixlise/core/v5/api/dataimport/datasetArchive"
+	"github.com/pixlise/core/v5/core/awsutil"
+	"github.com/pixlise/core/v5/core/errorwithstatus"
+	"github.com/pixlise/core/v5/core/utils"
 )
 
 // One of the 2 SNS messages we accept. The other is an AWS S3 event message

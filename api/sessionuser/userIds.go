@@ -1,6 +1,6 @@
 package sessionuser
 
-import "github.com/pixlise/core/v4/core/utils"
+import "github.com/pixlise/core/v5/core/utils"
 
 var PIXLISESystemUserId = "PIXLISEImport"
 var JPLImport = "JPLImport"

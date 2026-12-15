@@ -17,7 +17,7 @@
 
 package main
 
-import "github.com/pixlise/core/v4/vips"
+import "github.com/pixlise/core/v5/vips"
 
 func interpretationName(i vips.Interpretation) string {
 	switch i {

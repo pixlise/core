@@ -7,7 +7,7 @@ import (
 
 	"github.com/engelsjk/polygol"
 	vornoi "github.com/haddock7/voronoi"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func GeneratePolygons(imageName string,

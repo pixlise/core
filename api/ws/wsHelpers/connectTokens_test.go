@@ -4,12 +4,12 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/core/jwtparser"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/timestamper"
-	"github.com/pixlise/core/v4/core/wstestlib"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/core/jwtparser"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/timestamper"
+	"github.com/pixlise/core/v5/core/wstestlib"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 

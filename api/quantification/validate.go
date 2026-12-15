@@ -6,10 +6,10 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/api/sessionuser"
-	"github.com/pixlise/core/v4/core/indexcompression"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/api/sessionuser"
+	"github.com/pixlise/core/v5/core/indexcompression"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 // Validates the create parameters. Side-effect of modifying PmcsEncoded to just be an array of decoded PMCs
