@@ -62,7 +62,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version: "1.24.5"
+          go-version: "1.25.0"
       - name: Generate VIPS lib
         run: |
           echo "Installing libvips quietly..."
@@ -147,7 +147,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version: "1.24.5"
+          go-version: "1.25.0"
       - name: Start MongoDB
         uses: supercharge/mongodb-github-action@1.12.1
         with:
