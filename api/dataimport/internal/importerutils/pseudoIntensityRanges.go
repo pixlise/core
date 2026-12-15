@@ -22,10 +22,10 @@ import (
 	"fmt"
 	"strconv"
 
-	dataImportHelpers "github.com/pixlise/core/v4/api/dataimport/dataimportHelpers"
-	"github.com/pixlise/core/v4/api/dataimport/internal/dataConvertModels"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/utils"
+	dataImportHelpers "github.com/pixlise/core/v5/api/dataimport/dataimportHelpers"
+	"github.com/pixlise/core/v5/api/dataimport/internal/dataConvertModels"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/utils"
 )
 
 func ReadPseudoIntensityRangesFile(path string, jobLog logger.ILogger) ([]dataConvertModels.PseudoIntensityRange, error) {

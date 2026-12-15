@@ -7,12 +7,12 @@ import (
 	"strings"
 
 	"github.com/olahol/melody"
-	"github.com/pixlise/core/v4/api/filepaths"
-	"github.com/pixlise/core/v4/api/piquant"
-	"github.com/pixlise/core/v4/api/quantification"
-	"github.com/pixlise/core/v4/api/sessionuser"
-	"github.com/pixlise/core/v4/core/errorwithstatus"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/filepaths"
+	"github.com/pixlise/core/v5/api/piquant"
+	"github.com/pixlise/core/v5/api/quantification"
+	"github.com/pixlise/core/v5/api/sessionuser"
+	"github.com/pixlise/core/v5/core/errorwithstatus"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func (jm *JobManager) SubmitQuantJob(createParams *protos.QuantCreateParams, requestorUserSess *sessionuser.SessionUser, requestorSession *melody.Session) (*protos.JobStatus, error) {

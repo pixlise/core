@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/utils"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/utils"
 )
 
 // Given an SDF path and an output path, this generates RSI files for each scan mentioned in the SDF.

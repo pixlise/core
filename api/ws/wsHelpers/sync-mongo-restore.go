@@ -6,12 +6,12 @@ import (
 	"strings"
 
 	"github.com/mongodb/mongo-tools/mongorestore"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/mongoDBConnection"
-	"github.com/pixlise/core/v4/core/mongobackup"
-	"github.com/pixlise/core/v4/core/utils"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/mongoDBConnection"
+	"github.com/pixlise/core/v5/core/mongobackup"
+	"github.com/pixlise/core/v5/core/utils"
 )
 
 func MakeMongoRestoreInstance(mongoDetails mongoDBConnection.MongoConnectionInfo, logger logger.ILogger, restoreToDBName string, restoreFromDBName string) (*mongorestore.MongoRestore, error) {

@@ -3,8 +3,8 @@ package expressionrunner
 import (
 	"strings"
 
-	"github.com/pixlise/core/v4/core/periodictable"
-	"github.com/pixlise/core/v4/core/utils"
+	"github.com/pixlise/core/v5/core/periodictable"
+	"github.com/pixlise/core/v5/core/utils"
 )
 
 // Returns pureElementColumnLookup, elementColumns

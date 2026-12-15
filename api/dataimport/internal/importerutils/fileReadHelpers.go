@@ -21,11 +21,11 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/pixlise/core/v4/api/dataimport/internal/dataConvertModels"
-	"github.com/pixlise/core/v4/api/sessionuser"
-	"github.com/pixlise/core/v4/core/gdsfilename"
-	"github.com/pixlise/core/v4/core/logger"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dataimport/internal/dataConvertModels"
+	"github.com/pixlise/core/v5/api/sessionuser"
+	"github.com/pixlise/core/v5/core/gdsfilename"
+	"github.com/pixlise/core/v5/core/logger"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 // Given the stuff read from disk, this takes all the data and assembles it in the output structure

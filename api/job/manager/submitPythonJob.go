@@ -5,13 +5,13 @@ import (
 	"path"
 
 	"github.com/olahol/melody"
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/api/filepaths"
-	"github.com/pixlise/core/v4/api/job/jobnode"
-	"github.com/pixlise/core/v4/api/job/jobrunner"
-	expressionrunner "github.com/pixlise/core/v4/api/job/jobrunner/expression-runner"
-	"github.com/pixlise/core/v4/api/sessionuser"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/api/filepaths"
+	"github.com/pixlise/core/v5/api/job/jobnode"
+	"github.com/pixlise/core/v5/api/job/jobrunner"
+	expressionrunner "github.com/pixlise/core/v5/api/job/jobrunner/expression-runner"
+	"github.com/pixlise/core/v5/api/sessionuser"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/bson"
 )
 

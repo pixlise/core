@@ -32,8 +32,8 @@ import (
 	"github.com/aws/aws-sdk-go/service/s3"
 	"github.com/aws/aws-sdk-go/service/s3/s3iface"
 	"github.com/aws/aws-sdk-go/service/s3/s3manager"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/utils"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/utils"
 )
 
 // Implementation of file access using AWS S3

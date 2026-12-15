@@ -21,9 +21,9 @@ import (
 	"fmt"
 	"strconv"
 
-	dataImportHelpers "github.com/pixlise/core/v4/api/dataimport/dataimportHelpers"
-	"github.com/pixlise/core/v4/api/dataimport/internal/dataConvertModels"
-	"github.com/pixlise/core/v4/core/logger"
+	dataImportHelpers "github.com/pixlise/core/v5/api/dataimport/dataimportHelpers"
+	"github.com/pixlise/core/v5/api/dataimport/internal/dataConvertModels"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 func ReadPseudoIntensityFile(path string, expectHeaderRow bool, jobLog logger.ILogger) (dataConvertModels.PseudoIntensities, error) {

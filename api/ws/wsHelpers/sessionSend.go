@@ -2,7 +2,7 @@ package wsHelpers
 
 import (
 	"github.com/olahol/melody"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"google.golang.org/protobuf/proto"
 )
 

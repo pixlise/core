@@ -7,11 +7,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/filepaths"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/api/sessionuser"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/filepaths"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/api/sessionuser"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func makePMCListFilesForQuantROI(

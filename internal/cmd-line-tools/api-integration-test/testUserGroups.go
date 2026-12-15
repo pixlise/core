@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/core/client"
-	"github.com/pixlise/core/v4/core/wstestlib"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/core/client"
+	"github.com/pixlise/core/v5/core/wstestlib"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 const userGroupWaitTime = 60000

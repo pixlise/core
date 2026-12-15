@@ -9,13 +9,13 @@ import (
 	"strings"
 	"time"
 
-	jobconfig "github.com/pixlise/core/v4/api/job/config"
-	"github.com/pixlise/core/v4/api/quantification"
-	"github.com/pixlise/core/v4/core/client"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/utils"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	jobconfig "github.com/pixlise/core/v5/api/job/config"
+	"github.com/pixlise/core/v5/api/quantification"
+	"github.com/pixlise/core/v5/core/client"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/utils"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 var EnvBucketName = "JOB_BUCKET"

@@ -14,12 +14,12 @@ import (
 	"strings"
 	"time"
 
-	queryparams "github.com/pixlise/core/v4/api/endpoints/query-params"
-	"github.com/pixlise/core/v4/core/indexcompression"
-	"github.com/pixlise/core/v4/core/multipartupload"
-	"github.com/pixlise/core/v4/core/timestamper"
-	"github.com/pixlise/core/v4/core/utils"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	queryparams "github.com/pixlise/core/v5/api/endpoints/query-params"
+	"github.com/pixlise/core/v5/core/indexcompression"
+	"github.com/pixlise/core/v5/core/multipartupload"
+	"github.com/pixlise/core/v5/core/timestamper"
+	"github.com/pixlise/core/v5/core/utils"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 )

@@ -3,7 +3,7 @@ package wsHelpers
 import (
 	"math"
 
-	protos "github.com/pixlise/core/v4/generated-protos"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func BuildImagePyramidLevels(imageWidth uint32, imageHeight uint32, tileSize uint32) *protos.ImagePyramid {

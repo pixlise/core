@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/pixlise/core/v4/core/timestamper"
+	"github.com/pixlise/core/v5/core/timestamper"
 )
 
 func Example_rateLimiter() {

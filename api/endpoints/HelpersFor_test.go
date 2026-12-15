@@ -23,7 +23,7 @@ import (
 	"testing"
 
 	"github.com/gorilla/mux"
-	"github.com/pixlise/core/v4/api/services"
+	"github.com/pixlise/core/v5/api/services"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo/integration/mtest"
 )

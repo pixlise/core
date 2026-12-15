@@ -25,7 +25,7 @@ import (
 	"net/url"
 
 	"github.com/auth0-community/go-auth0"
-	"github.com/pixlise/core/v4/core/fileaccess"
+	"github.com/pixlise/core/v5/core/fileaccess"
 	"gopkg.in/square/go-jose.v2"
 	"gopkg.in/square/go-jose.v2/jwt"
 )

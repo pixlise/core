@@ -24,9 +24,9 @@ import (
 	"strings"
 
 	"github.com/gorilla/mux"
-	apiRouter "github.com/pixlise/core/v4/api/router"
-	"github.com/pixlise/core/v4/api/services/servicesMock"
-	"github.com/pixlise/core/v4/core/awsutil"
+	apiRouter "github.com/pixlise/core/v5/api/router"
+	"github.com/pixlise/core/v5/api/services/servicesMock"
+	"github.com/pixlise/core/v5/core/awsutil"
 )
 
 func Example_version() {

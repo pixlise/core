@@ -31,10 +31,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	dataimportModel "github.com/pixlise/core/v4/api/dataimport/models"
-	"github.com/pixlise/core/v4/api/dataimport/sdfToRSI"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
+	dataimportModel "github.com/pixlise/core/v5/api/dataimport/models"
+	"github.com/pixlise/core/v5/api/dataimport/sdfToRSI"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 func readFromZip(fileInZip *zip.File, outPath string) (string, error) {

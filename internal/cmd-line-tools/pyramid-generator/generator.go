@@ -23,7 +23,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/pixlise/core/v4/vips"
+	"github.com/pixlise/core/v5/vips"
 )
 
 // PyramidGenerationOptions contains configuration for pyramid tile generation

@@ -23,16 +23,16 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/dataimport/internal/converters/bruker"
-	"github.com/pixlise/core/v4/api/dataimport/internal/converters/converter"
-	"github.com/pixlise/core/v4/api/dataimport/internal/converters/jplbreadboard"
-	pixlidspipeline "github.com/pixlise/core/v4/api/dataimport/internal/converters/pixl-ids-pipeline"
-	pixlsdf "github.com/pixlise/core/v4/api/dataimport/internal/converters/pixl-sdf"
-	importwds "github.com/pixlise/core/v4/api/dataimport/internal/converters/sem"
-	"github.com/pixlise/core/v4/api/dataimport/internal/converters/soff"
-	dataimportModel "github.com/pixlise/core/v4/api/dataimport/models"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/api/dataimport/internal/converters/bruker"
+	"github.com/pixlise/core/v5/api/dataimport/internal/converters/converter"
+	"github.com/pixlise/core/v5/api/dataimport/internal/converters/jplbreadboard"
+	pixlidspipeline "github.com/pixlise/core/v5/api/dataimport/internal/converters/pixl-ids-pipeline"
+	pixlsdf "github.com/pixlise/core/v5/api/dataimport/internal/converters/pixl-sdf"
+	importwds "github.com/pixlise/core/v5/api/dataimport/internal/converters/sem"
+	"github.com/pixlise/core/v5/api/dataimport/internal/converters/soff"
+	dataimportModel "github.com/pixlise/core/v5/api/dataimport/models"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 // SelectDataConverter - Looks in specified path and determines what importer to use.

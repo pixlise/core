@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/pixlise/core/v4/core/utils"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/core/utils"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func (c *APIClient) makeClientSpectrum(scanId string, spectrum *protos.Spectrum) (*protos.ClientSpectrum, error) {

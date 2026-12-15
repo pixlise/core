@@ -21,7 +21,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/dataimport/internal/dataConvertModels"
+	"github.com/pixlise/core/v5/api/dataimport/internal/dataConvertModels"
 )
 
 func Example_readMSAFileLines() {

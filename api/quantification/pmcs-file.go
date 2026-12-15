@@ -21,8 +21,8 @@ import (
 	"fmt"
 	"path"
 
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/core/utils"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/core/utils"
 )
 
 func savePMCList(svcs *services.APIServices, jobBucket string, contents string, nodePMCFileName string, nodeNumber uint, jobDataPath string) (string, error) {

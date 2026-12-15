@@ -1,6 +1,6 @@
 package utils
 
-import protos "github.com/pixlise/core/v4/generated-protos"
+import protos "github.com/pixlise/core/v5/generated-protos"
 
 func SpectrumTypeToString(spectrumType protos.SpectrumType) string {
 	switch spectrumType {

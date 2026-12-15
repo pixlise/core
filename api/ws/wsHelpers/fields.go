@@ -3,7 +3,7 @@ package wsHelpers
 import (
 	"fmt"
 
-	"github.com/pixlise/core/v4/core/errorwithstatus"
+	"github.com/pixlise/core/v5/core/errorwithstatus"
 )
 
 const IdFieldMaxLength = 32

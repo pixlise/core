@@ -3,8 +3,8 @@ package wsHandler
 import (
 	"errors"
 
-	"github.com/pixlise/core/v4/api/ws/wsHelpers"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/ws/wsHelpers"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func HandleRunTestReq(req *protos.RunTestReq, hctx wsHelpers.HandlerContext) (*protos.RunTestResp, error) {

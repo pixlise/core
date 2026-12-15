@@ -8,14 +8,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pixlise/core/v4/api/job/jobnode"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/core/awsutil"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/mongoDBConnection"
-	"github.com/pixlise/core/v4/core/timestamper"
-	"github.com/pixlise/core/v4/core/utils"
+	"github.com/pixlise/core/v5/api/job/jobnode"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/core/awsutil"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/mongoDBConnection"
+	"github.com/pixlise/core/v5/core/timestamper"
+	"github.com/pixlise/core/v5/core/utils"
 )
 
 func main() {

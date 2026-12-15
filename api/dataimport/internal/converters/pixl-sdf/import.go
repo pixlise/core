@@ -24,16 +24,16 @@ import (
 	"strings"
 	"time"
 
-	dataImportHelpers "github.com/pixlise/core/v4/api/dataimport/dataimportHelpers"
-	"github.com/pixlise/core/v4/api/dataimport/internal/converters/jplbreadboard"
-	"github.com/pixlise/core/v4/api/dataimport/internal/dataConvertModels"
-	"github.com/pixlise/core/v4/api/dataimport/internal/importerutils"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/gdsfilename"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/timestamper"
-	"github.com/pixlise/core/v4/core/utils"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	dataImportHelpers "github.com/pixlise/core/v5/api/dataimport/dataimportHelpers"
+	"github.com/pixlise/core/v5/api/dataimport/internal/converters/jplbreadboard"
+	"github.com/pixlise/core/v5/api/dataimport/internal/dataConvertModels"
+	"github.com/pixlise/core/v5/api/dataimport/internal/importerutils"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/gdsfilename"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/timestamper"
+	"github.com/pixlise/core/v5/core/utils"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 // This imports EM or FM data from SDF files to ensure we have the ability to manually upload

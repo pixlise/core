@@ -24,7 +24,7 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/pixlise/core/v4/vips"
+	"github.com/pixlise/core/v5/vips"
 )
 
 func main() {
