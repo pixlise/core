@@ -221,6 +221,7 @@ you may only want a list of job statuses, where you'd only get 1 file per job
   - ----------------node*.pmcs_stdout.log - stdout for running PIQUANT on a given node
 */
 const RootJobData = "JobData"
+const RootJobNodes = "JobNodes"
 
 // Piquant logs sub-directory
 const PiquantLogSubdir = "piquant-logs"
@@ -235,6 +236,13 @@ func GetJobDataPath(datasetID string, jobID string, fileName string) string {
 		return path.Join(RootJobData, datasetID, jobID)
 	}
 	return path.Join(RootJobData, datasetID)
+}
+
+func GetJobNodePath(nodeID string, jobQueueItemID string) string {
+	if len(jobQueueItemID) > 0 {
+		return path.Join(RootJobNodes, nodeID, jobQueueItemID)
+	}
+	return path.Join(RootJobNodes, nodeID)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////
