@@ -153,10 +153,18 @@ func (jn *JobNode) GetActiveJobCount() (uint, error) {
 func (jn *JobNode) startJob(jobItem *protos.JobQueueItem, wg *sync.WaitGroup) {
 	defer wg.Done()
 
-	jn.log.Infof("Instance %v starting job \"%v\"...", jn.instanceId, jobItem.JobId)
+	nodePath := filepaths.GetJobNodePath(jn.instanceId, jobItem.JobId)
+	nodeLog := fmt.Sprintf("Instance %v starting job \"%v\"...", jn.instanceId, jobItem.JobId)
+	jn.log.Infof(nodeLog)
+
+	// Write it to the node log spot in S3
+	err := jn.fs.WriteObject(jn.jobBucket, nodePath, []byte(nodeLog))
+	if err != nil {
+		jn.log.Errorf("Failed to write job node log: %v", err)
+	}
 
 	// Set queue item to running so it doesn't get picked up again
-	err := job.UpdateJobQueueItem(
+	err = job.UpdateJobQueueItem(
 		jobItem.JobId,
 		protos.JobQueueItem_RUNNING,
 		fmt.Sprintf("Running on instance: %v", jn.instanceId),
@@ -231,7 +239,14 @@ func (jn *JobNode) startJob(jobItem *protos.JobQueueItem, wg *sync.WaitGroup) {
 		}
 	}
 
-	jn.log.Infof("Job %v run complete: \"%v\"\nOutput:\n-----------------\n%v\n-----------------", jobItem.JobId, msg, outStr)
+	nodeLog = fmt.Sprintf("Job %v run complete: \"%v\"\nOutput:\n-----------------\n%v\n-----------------", jobItem.JobId, msg, outStr)
+	jn.log.Infof(nodeLog)
+
+	// Write it to the node log spot in S3
+	err2 := jn.fs.WriteObject(jn.jobBucket, nodePath, []byte(nodeLog))
+	if err2 != nil {
+		jn.log.Errorf("Failed to write complete job node log: %v", err2)
+	}
 
 	// Once the job is finished, mark it so
 	state := protos.JobQueueItem_COMPLETE
