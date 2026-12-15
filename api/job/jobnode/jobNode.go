@@ -243,9 +243,9 @@ func (jn *JobNode) startJob(jobItem *protos.JobQueueItem, wg *sync.WaitGroup) {
 	jn.log.Infof(nodeLog)
 
 	// Write it to the node log spot in S3
-	err = jn.fs.WriteObject(jn.jobBucket, nodePath, []byte(nodeLog))
-	if err != nil {
-		jn.log.Errorf("Failed to write complete job node log: %v", err)
+	err2 := jn.fs.WriteObject(jn.jobBucket, nodePath, []byte(nodeLog))
+	if err2 != nil {
+		jn.log.Errorf("Failed to write complete job node log: %v", err2)
 	}
 
 	// Once the job is finished, mark it so
