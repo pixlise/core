@@ -153,7 +153,7 @@ func (jn *JobNode) GetActiveJobCount() (uint, error) {
 func (jn *JobNode) startJob(jobItem *protos.JobQueueItem, wg *sync.WaitGroup) {
 	defer wg.Done()
 
-	nodePath := filepaths.GetJobNodePath(jn.instanceId, jobItem.JobId)
+	nodePath := filepaths.GetJobNodePath(jobItem.JobGroupId, jn.instanceId+"_"+jobItem.JobId)
 	nodeLog := fmt.Sprintf("Instance %v starting job \"%v\"...", jn.instanceId, jobItem.JobId)
 	jn.log.Infof(nodeLog)
 
