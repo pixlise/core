@@ -15,7 +15,7 @@
 # specific language governing permissions and limitations
 # under the License.
 
-FROM golang:1.24-alpine AS builder
+FROM golang:1.27.5-alpine AS builder
 
 ##################################################################################################################
 # Note that we are now building differently - we start with binaries in _out, so the following is not used:

@@ -201,9 +201,6 @@ func RunJob(jobBucket string, jobPath string, nodeIndex uint, remoteFS fileacces
 
 	// Execute the runner function - it may start a new process, it may run locally, whatever...
 	cmdStdOut, err := runFunc(commandToRun, cfg.Args)
-	jobLog.Infof("Result of running command - err: %v\n", err)
-	jobLog.Infof("Result of running command - stdout: %v\n", cmdStdOut)
-	os.Stdout.Sync()
 
 	if err != nil {
 		outErr := fmt.Errorf("Job %v failed: %v", cfg.JobId, err)
@@ -211,6 +208,9 @@ func RunJob(jobBucket string, jobPath string, nodeIndex uint, remoteFS fileacces
 		if len(cmdStdOut) > 0 {
 			jobLog.Infof("StdOut:\n%v", cmdStdOut)
 		}
+
+		// Absolute paranoia, to ensure we print out the full results with stdout
+		os.Stdout.Sync()
 
 		return outErr
 	}
