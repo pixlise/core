@@ -255,7 +255,7 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 
 		jm.svcs.Log.Infof("Running Quant PMC list has: %v items\n", len(pmcs))
 
-		maxRunTimeSec := int(jm.svcs.Config.Jobs.MaxNodeRunTimeSec) - 60
+		maxRunTimeSec := int(jm.svcs.Config.Jobs.MaxNodeRunTimeSec) - 120
 		if maxRunTimeSec < 600 {
 			return "", fmt.Errorf("Job cannot complete in just %v seconds. Rejected", maxRunTimeSec)
 		}
