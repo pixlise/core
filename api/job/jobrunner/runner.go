@@ -53,7 +53,7 @@ func RunJob(jobBucket string, jobPath string, nodeIndex uint, remoteFS fileacces
 	}
 
 	// Init logger - this used to be local=stdout, cloud env=cloudwatch, but we now write all logs to stdout
-	jobLog := logger.MakeStdOutLogger(true)
+	jobLog := logger.MakeStdOutLogger(false)
 	jobLog.Infof("Running job from s3://%v/%v for node %v", jobBucket, jobPath, nodeIndex)
 
 	// Read config from S3 (or our local simulator!)
