@@ -335,8 +335,8 @@ func (jm *JobManager) startJobNodes(jobIds []string) error {
 	jm.svcs.Log.Debugf("  Instance IDs retrieved: %v", strings.Join(instanceIds, ","))
 
 	// If this seems like way too many jobs, stop here, so we don't infinitely start up EC2s
-	if len(instanceIds) > int(jm.svcs.Config.Jobs.MaxQuantNodes)*4 {
-		return fmt.Errorf("Too many job nodes active (%v), no more will be started", len(instanceIds))
+	if len(instanceIds) > int(jm.svcs.Config.Jobs.MaxQuantNodes) {
+		return fmt.Errorf("Too many job nodes active (%v), limit is %v. Won't start new ones until some terminate", len(instanceIds), jm.svcs.Config.Jobs.MaxQuantNodes)
 	}
 
 	// Change their state, we're assigning them...
