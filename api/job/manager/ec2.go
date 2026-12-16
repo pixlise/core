@@ -245,6 +245,13 @@ func getJobsPerNode(jobIds []string, jobsPerNode uint) [][]string {
 	if jobsPerNode < 1 {
 		jobsPerNode = 1
 	}
+	// Quick fix as of v5 going live and running large quants - lets limit it to 1 job per node, where
+	// the EC2 runs PIQUANT in docker and that itself will multi-thread to cores per node limit
+	// because it appears we were running PIQUANT incorrectly, eg each 8 core node ran 8 docker containers
+	// with each running PIQUANT using 8 threads, so 64 threads of execution for 8 threads! Now we just run
+	// 8 threads and that's it!
+	jobsPerNode = 1
+
 	// Pass jobs to each node to fill up their capacity. The last one can have less than full capacity
 	result := [][]string{}
 	nodesNeeded := uint(float32(len(jobIds))/float32(jobsPerNode) + 0.5)
