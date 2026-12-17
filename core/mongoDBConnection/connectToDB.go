@@ -27,7 +27,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/core/logger"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/event"
 	"go.mongodb.org/mongo-driver/mongo"

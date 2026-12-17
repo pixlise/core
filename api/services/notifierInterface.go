@@ -1,6 +1,6 @@
 package services
 
-import protos "github.com/pixlise/core/v4/generated-protos"
+import protos "github.com/pixlise/core/v5/generated-protos"
 
 type INotifier interface {
 	// When a scan downlinks, or is uploaded by a user

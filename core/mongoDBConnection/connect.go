@@ -24,7 +24,7 @@ import (
 	"strings"
 
 	"github.com/aws/aws-sdk-go/aws/session"
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/core/logger"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 

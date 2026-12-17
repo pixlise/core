@@ -20,9 +20,9 @@ package apiRouter
 import (
 	"net/http"
 
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/core/errorwithstatus"
-	"github.com/pixlise/core/v4/core/jwtparser"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/core/errorwithstatus"
+	"github.com/pixlise/core/v5/core/jwtparser"
 )
 
 // If all else fails, use this. Is the most generic handler, passes in request & response writer like raw ServeHTTP

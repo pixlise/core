@@ -7,14 +7,14 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/api/job/jobrunner"
-	expressionrunner "github.com/pixlise/core/v4/api/job/jobrunner/expression-runner"
-	"github.com/pixlise/core/v4/api/memoisation"
-	"github.com/pixlise/core/v4/api/quantification"
-	"github.com/pixlise/core/v4/api/ws/wsHelpers"
-	"github.com/pixlise/core/v4/core/utils"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/api/job/jobrunner"
+	expressionrunner "github.com/pixlise/core/v5/api/job/jobrunner/expression-runner"
+	"github.com/pixlise/core/v5/api/memoisation"
+	"github.com/pixlise/core/v5/api/quantification"
+	"github.com/pixlise/core/v5/api/ws/wsHelpers"
+	"github.com/pixlise/core/v5/core/utils"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
@@ -100,7 +100,7 @@ func (jm *JobManager) getProcessedJobParams(names []string, job *protos.Schedule
 					// Form the element list here
 					elemList := map[string]bool{}
 					for _, z := range item.Lines {
-						elem := expressionrunner.PTable.GetSymbol(int(z.Z))
+						elem := expressionrunner.GetPTableStatic(jm.svcs).GetSymbol(int(z.Z))
 						if len(elem) <= 0 {
 							return result, fmt.Errorf("Element set \"%v\" for job parameter: %v has unknown element: %v", suffix, name, z.Z)
 						}
@@ -223,6 +223,9 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 
 		jm.svcs.Log.Infof("RunScheduledJob submitting expression job %v...", job.Id)
 		jobStatus, err = jm.SubmitExpressionJob(scanId, params["quantId"], params["expressionId"], roiId, cacheKey, nil, nil)
+		if err != nil {
+			return "", err
+		}
 		return jobStatus.JobId, err
 	} else if job.JobType == protos.JobType_JT_RUN_QUANT {
 		if scan == nil {
@@ -235,6 +238,8 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 			return "", err
 		}
 
+		jm.svcs.Log.Infof("Running Quant job with params: %+v\n", params)
+
 		scanId := params["scanId"]
 
 		// Get the list of PMCs to quantify
@@ -243,9 +248,16 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 			return "", fmt.Errorf("AutoQuant failed to read scan %v to determine PMC list: %v", scanId, err)
 		}
 
-		pmcs, err := quantification.ReadQuantifiablePMCs(exprPB, scanId, jm.svcs.Log)
+		pmcs, err := quantification.ReadQuantifiablePMCs(exprPB, scanId, false, jm.svcs.Log)
 		if err != nil {
 			return "", fmt.Errorf("Failed to read PMCs from %v: %v", scanId, err)
+		}
+
+		jm.svcs.Log.Infof("Running Quant PMC list has: %v items\n", len(pmcs))
+
+		maxRunTimeSec := int(jm.svcs.Config.Jobs.MaxNodeRunTimeSec) - 120
+		if maxRunTimeSec < 600 {
+			return "", fmt.Errorf("Job cannot complete in just %v seconds. Rejected", maxRunTimeSec)
 		}
 
 		createParams := &protos.QuantCreateParams{
@@ -256,7 +268,7 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 			Elements:       strings.Split(params["elements"], ","),
 			DetectorConfig: params["configName"],
 			Parameters:     "-Fe,1",
-			RunTimeSec:     300,
+			RunTimeSec:     uint32(maxRunTimeSec),
 			QuantMode:      params["quantMode"],
 			RoiIDs:         []string{},
 			IncludeDwells:  false,
@@ -264,6 +276,9 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 
 		jm.svcs.Log.Infof("RunScheduledJob submitting quant job %v...", job.Id)
 		jobStatus, err = jm.SubmitQuantJob(createParams, nil, nil)
+		if err != nil {
+			return "", err
+		}
 		return jobStatus.JobId, err
 	} else if job.JobType == protos.JobType_JT_RUN_PYTHON_SCRIPT {
 		// Get parameters
@@ -280,6 +295,9 @@ func (jm *JobManager) RunScheduledJob(job *protos.ScheduledJob, scan *protos.Sca
 
 		jm.svcs.Log.Infof("RunScheduledJob submitting python job %v...", job.Id)
 		jobStatus, err = jm.SubmitPythonJob(params["repositoryId"], params[jobrunner.ArgBranchName], params[jobrunner.ArgExecFileName], params["scanId"], params["quantId"], params["clientAuthId"], nil, nil)
+		if err != nil {
+			return "", err
+		}
 		return jobStatus.JobId, err
 	}
 

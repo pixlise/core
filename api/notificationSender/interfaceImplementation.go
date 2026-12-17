@@ -5,12 +5,12 @@ import (
 	"path"
 
 	"github.com/olahol/melody"
-	"github.com/pixlise/core/v4/api/ws"
-	"github.com/pixlise/core/v4/api/ws/wsHelpers"
-	"github.com/pixlise/core/v4/core/idgen"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/timestamper"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/ws"
+	"github.com/pixlise/core/v5/api/ws/wsHelpers"
+	"github.com/pixlise/core/v5/core/idgen"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/timestamper"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 

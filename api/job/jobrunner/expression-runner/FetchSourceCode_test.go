@@ -6,11 +6,11 @@ import (
 	"log"
 	"os"
 
-	"github.com/pixlise/core/v4/api/services/servicesMock"
-	"github.com/pixlise/core/v4/core/idgen"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/timestamper"
-	"github.com/pixlise/core/v4/core/wstestlib"
+	"github.com/pixlise/core/v5/api/services/servicesMock"
+	"github.com/pixlise/core/v5/core/idgen"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/timestamper"
+	"github.com/pixlise/core/v5/core/wstestlib"
 )
 
 func Example_expressionrunner_FetchSourceCode() {

@@ -8,12 +8,12 @@ import (
 	"sync"
 
 	"github.com/mongodb/mongo-tools/mongorestore"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/api/ws/wsHelpers"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/mongoDBConnection"
-	"github.com/pixlise/core/v4/core/mongobackup"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/api/ws/wsHelpers"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/mongoDBConnection"
+	"github.com/pixlise/core/v5/core/mongobackup"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func HandleBackupDBReq(req *protos.BackupDBReq, hctx wsHelpers.HandlerContext) (*protos.BackupDBResp, error) {

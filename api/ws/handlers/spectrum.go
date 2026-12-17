@@ -6,10 +6,10 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/filepaths"
-	"github.com/pixlise/core/v4/api/ws/wsHelpers"
-	"github.com/pixlise/core/v4/core/utils"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/filepaths"
+	"github.com/pixlise/core/v5/api/ws/wsHelpers"
+	"github.com/pixlise/core/v5/core/utils"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -399,8 +399,9 @@ func HandleSpectrumDetectorsReq(req *protos.SpectrumDetectorsReq, hctx wsHelpers
 				}
 			}
 
-			if readType == int(protos.SpectrumType_SPECTRUM_NORMAL) && len(detector) > 0 {
-				// Only mark it if we have a normal spectrum for this detector
+			if len(detector) > 0 &&
+				(readType == int(protos.SpectrumType_SPECTRUM_NORMAL) || readType == int(protos.SpectrumType_SPECTRUM_BULK)) {
+				// Only mark it if we have a normal (or bulk, for case of not-yet-downlinked normal spectra) spectrum for this detector
 				detectors[detector] = true
 			}
 		}

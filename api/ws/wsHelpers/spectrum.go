@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/core/utils"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/core/utils"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -711,6 +711,11 @@ func GenerateSpectrumRangeWithOp(
 	}
 	if channelStart < 0 {
 		return nil, fmt.Errorf("Negative channel start")
+	}
+	// For now, limit channel end so we don't send back errors as existing expression Total Counts seems to be requesting 2->4104
+	// TODO: Remove this, and check what UI-side typescript was doing at this point???
+	if channelEnd > 4095 {
+		channelEnd = 4095
 	}
 
 	// NOTE: There is an other implementation of spectrum range calculation in runtime.go for expression running. The two implementations are unfortunately incompatible

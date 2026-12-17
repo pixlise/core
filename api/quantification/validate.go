@@ -6,10 +6,10 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/api/sessionuser"
-	"github.com/pixlise/core/v4/core/indexcompression"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/api/sessionuser"
+	"github.com/pixlise/core/v5/core/indexcompression"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 // Validates the create parameters. Side-effect of modifying PmcsEncoded to just be an array of decoded PMCs
@@ -53,7 +53,7 @@ func IsValidCreateParam(createParams *protos.QuantCreateParams, svcs *services.A
 	// At this point, we're assuming that the detector config is a valid config name / version. We need this to be the path of the config in S3
 	// so here we convert it and ensure it's valid
 	detectorConfigBits := strings.Split(createParams.DetectorConfig, "/")
-	if len(detectorConfigBits) != 2 || len(detectorConfigBits[0]) < 0 || len(detectorConfigBits[1]) < 0 {
+	if len(detectorConfigBits) != 2 || len(detectorConfigBits[0]) <= 0 || len(detectorConfigBits[1]) <= 0 {
 		return errors.New("DetectorConfig not in expected format")
 	}
 

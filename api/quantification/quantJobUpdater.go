@@ -4,12 +4,12 @@ import (
 	"fmt"
 
 	"github.com/olahol/melody"
-	"github.com/pixlise/core/v4/api/filepaths"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/api/ws/wsHelpers"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/scan"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/filepaths"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/api/ws/wsHelpers"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/scan"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 

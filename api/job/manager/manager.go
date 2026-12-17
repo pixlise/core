@@ -2,9 +2,9 @@ package jobmanager
 
 import (
 	"github.com/olahol/melody"
-	"github.com/pixlise/core/v4/api/job/jobnode"
-	"github.com/pixlise/core/v4/api/services"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/job/jobnode"
+	"github.com/pixlise/core/v5/api/services"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 var JobComplete_CombineCSVs = "combine_csvs"

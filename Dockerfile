@@ -56,8 +56,8 @@ COPY --from=builder /build/_out/BGT ./
 COPY --from=builder /build/_out/Geometry_PIXL_EM_Landing_25Jan2021.csv ./
 COPY --from=builder /build/_out/global-bundle.pem ./
 
-#COPY beam-tool/BGT ./
-#COPY beam-tool/Geometry_PIXL_EM_Landing_25Jan2021.csv ./
+#COPY prebuilt-binaries/beam-tool/BGT ./
+#COPY prebuilt-binaries/beam-tool/Geometry_PIXL_EM_Landing_25Jan2021.csv ./
 
 RUN apk add --no-cache vips-dev
 

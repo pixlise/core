@@ -11,10 +11,10 @@ import (
 	"github.com/aws/aws-sdk-go/service/ec2"
 	"github.com/aws/aws-sdk-go/service/secretsmanager"
 	"github.com/aws/aws-secretsmanager-caching-go/secretcache"
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/api/job/jobnode"
-	"github.com/pixlise/core/v4/core/logger"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/api/job/jobnode"
+	"github.com/pixlise/core/v5/core/logger"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/bson"
 )
 
@@ -245,6 +245,13 @@ func getJobsPerNode(jobIds []string, jobsPerNode uint) [][]string {
 	if jobsPerNode < 1 {
 		jobsPerNode = 1
 	}
+	// Quick fix as of v5 going live and running large quants - lets limit it to 1 job per node, where
+	// the EC2 runs PIQUANT in docker and that itself will multi-thread to cores per node limit
+	// because it appears we were running PIQUANT incorrectly, eg each 8 core node ran 8 docker containers
+	// with each running PIQUANT using 8 threads, so 64 threads of execution for 8 threads! Now we just run
+	// 8 threads and that's it!
+	//jobsPerNode = 1
+
 	// Pass jobs to each node to fill up their capacity. The last one can have less than full capacity
 	result := [][]string{}
 	nodesNeeded := uint(float32(len(jobIds))/float32(jobsPerNode) + 0.5)
@@ -328,8 +335,8 @@ func (jm *JobManager) startJobNodes(jobIds []string) error {
 	jm.svcs.Log.Debugf("  Instance IDs retrieved: %v", strings.Join(instanceIds, ","))
 
 	// If this seems like way too many jobs, stop here, so we don't infinitely start up EC2s
-	if len(instanceIds) > int(jm.svcs.Config.Jobs.MaxQuantNodes)*4 {
-		return fmt.Errorf("Too many job nodes active (%v), no more will be started", len(instanceIds))
+	if len(instanceIds) > int(jm.svcs.Config.Jobs.MaxQuantNodes) {
+		return fmt.Errorf("Too many job nodes active (%v), limit is %v. Won't start new ones until some terminate", len(instanceIds), jm.svcs.Config.Jobs.MaxQuantNodes)
 	}
 
 	// Change their state, we're assigning them...
@@ -442,5 +449,8 @@ func garbageCollectEC2(ec2Svc *ec2.EC2, nodeName string, l logger.ILogger, maxNo
 	l.Infof("Terminating %v instances...", len(terminateIds))
 
 	_, err = ec2Svc.TerminateInstances(&ec2.TerminateInstancesInput{InstanceIds: terminateIds})
+	if err == nil {
+		l.Infof("Instances terminated successfully")
+	}
 	return err
 }

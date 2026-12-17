@@ -5,9 +5,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/pixlise/core/v4/core/client"
-	"github.com/pixlise/core/v4/core/utils"
-	"github.com/pixlise/core/v4/core/wstestlib"
+	"github.com/pixlise/core/v5/core/client"
+	"github.com/pixlise/core/v5/core/utils"
+	"github.com/pixlise/core/v5/core/wstestlib"
 )
 
 func testQuantCreate(apiHost string) {

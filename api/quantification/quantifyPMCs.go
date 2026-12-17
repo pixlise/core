@@ -7,11 +7,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/filepaths"
-	"github.com/pixlise/core/v4/api/quantification/quantRunner"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/filepaths"
+	"github.com/pixlise/core/v5/api/quantification/quantRunner"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 // Creates PMC list files for each job node and uploads them straight to S3 destination bucket.

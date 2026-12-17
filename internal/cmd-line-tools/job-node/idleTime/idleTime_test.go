@@ -3,7 +3,7 @@ package idleTime
 import (
 	"fmt"
 
-	"github.com/pixlise/core/v4/core/timestamper"
+	"github.com/pixlise/core/v5/core/timestamper"
 )
 
 func Example_idleTime_Test() {

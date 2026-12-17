@@ -1,12 +1,12 @@
 package servicesMock
 
 import (
-	"github.com/pixlise/core/v4/api/config"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/core/awsutil"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/idgen"
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/api/config"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/core/awsutil"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/idgen"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 const DatasetsBucketForUnitTest = "datasets-bucket"

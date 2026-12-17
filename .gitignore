@@ -4,7 +4,8 @@ __debug_bin.exe
 
 # Build output from make for exes, coverage reports, etc
 /_out/
-/vips/
+# At least temporarily pull this in so job runner can compile
+#/vips/
 #generated-protos/
 api/ws/wsMessage.go
 

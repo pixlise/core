@@ -21,10 +21,10 @@ import (
 	"fmt"
 	"strconv"
 
-	dataImportHelpers "github.com/pixlise/core/v4/api/dataimport/dataimportHelpers"
-	"github.com/pixlise/core/v4/api/dataimport/internal/dataConvertModels"
-	"github.com/pixlise/core/v4/core/logger"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	dataImportHelpers "github.com/pixlise/core/v5/api/dataimport/dataimportHelpers"
+	"github.com/pixlise/core/v5/api/dataimport/internal/dataConvertModels"
+	"github.com/pixlise/core/v5/core/logger"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func ReadHousekeepingFile(path string, headerRowCount int, jobLog logger.ILogger) (dataConvertModels.HousekeepingData, error) {

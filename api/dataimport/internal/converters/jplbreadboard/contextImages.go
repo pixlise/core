@@ -18,9 +18,9 @@
 package jplbreadboard
 
 import (
-	"github.com/pixlise/core/v4/api/dataimport/internal/importerutils"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/api/dataimport/internal/importerutils"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 func processContextImages(path string, jobLog logger.ILogger, fs fileaccess.FileAccess) (map[int32]string, error) {

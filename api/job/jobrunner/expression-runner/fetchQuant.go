@@ -7,10 +7,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/api/ws/wsHelpers"
-	"github.com/pixlise/core/v4/core/utils"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/api/ws/wsHelpers"
+	"github.com/pixlise/core/v5/core/utils"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
@@ -57,7 +57,7 @@ func (e *expressionRunner) fetchQuant() error {
 	e.quantData = quantData
 
 	// Pre-compute some lookup stuff
-	e.pureElementColumnLookup, e.elementColumns = buildPureElementLookup(quantData.Labels)
+	e.pureElementColumnLookup, e.elementColumns = buildPureElementLookup(quantData.Labels, e.GetPTable())
 
 	// Find average calibration
 	evStartPos := slices.Index(quantData.Labels, "eVstart")
@@ -111,7 +111,7 @@ func (e *expressionRunner) getQuantColIndex(dataLabel string) (int, *float64) {
 					// Following the above examples, this should become SiO2
 					oxideOrCarbonate := calcFrom[0:sepIdx]
 
-					elemState := PTable.GetElementOxidationState(oxideOrCarbonate)
+					elemState := e.GetPTable().GetElementOxidationState(oxideOrCarbonate)
 					if elemState != nil && !elemState.IsElement {
 						toElemConvert = &elemState.ConversionToElementWeightPct
 					}

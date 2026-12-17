@@ -1,8 +1,8 @@
 package wstestlib
 
 import (
-	"github.com/pixlise/core/v4/core/logger"
-	mongoDBConnection "github.com/pixlise/core/v4/core/mongoDBConnection"
+	"github.com/pixlise/core/v5/core/logger"
+	mongoDBConnection "github.com/pixlise/core/v5/core/mongoDBConnection"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 

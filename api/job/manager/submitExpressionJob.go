@@ -8,14 +8,14 @@ import (
 	"strings"
 
 	"github.com/olahol/melody"
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/api/filepaths"
-	"github.com/pixlise/core/v4/api/job/jobnode"
-	expressionrunner "github.com/pixlise/core/v4/api/job/jobrunner/expression-runner"
-	"github.com/pixlise/core/v4/api/sessionuser"
-	"github.com/pixlise/core/v4/core/scan"
-	"github.com/pixlise/core/v4/core/timestamper"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/api/filepaths"
+	"github.com/pixlise/core/v5/api/job/jobnode"
+	expressionrunner "github.com/pixlise/core/v5/api/job/jobrunner/expression-runner"
+	"github.com/pixlise/core/v5/api/sessionuser"
+	"github.com/pixlise/core/v5/core/scan"
+	"github.com/pixlise/core/v5/core/timestamper"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/bson"
 )
 

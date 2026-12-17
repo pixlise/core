@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/filepaths"
-	"github.com/pixlise/core/v4/api/services"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/filepaths"
+	"github.com/pixlise/core/v5/api/services"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 func ReadConfig(id string, svcs *services.APIServices) (*protos.DetectorConfig, []string, error) {

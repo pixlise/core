@@ -6,15 +6,15 @@ import (
 	"os"
 	"time"
 
-	"github.com/pixlise/core/v4/api/config"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/api/sessionuser"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/periodictable"
-	"github.com/pixlise/core/v4/core/scan"
-	"github.com/pixlise/core/v4/core/timestamper"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/config"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/api/sessionuser"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/periodictable"
+	"github.com/pixlise/core/v5/core/scan"
+	"github.com/pixlise/core/v5/core/timestamper"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	lua "github.com/yuin/gopher-lua"
 	"go.mongodb.org/mongo-driver/mongo"
 )
@@ -176,7 +176,7 @@ type expressionRunner struct {
 
 // For now this is the only thing in our code that requires the periodic table
 // If this changes, this probably needs to be put into services.APIServices
-var PTable *periodictable.PeriodicTableDB
+var pTable *periodictable.PeriodicTableDB
 
 func makeExpressionRunner(expressionId string, scanId string, quantId string, minimalSvcs *services.APIServices) (*expressionRunner, error) {
 	runner := &expressionRunner{
@@ -191,10 +191,22 @@ func makeExpressionRunner(expressionId string, scanId string, quantId string, mi
 		manualPeaks:             map[string]*protos.ManualDiffractionPeak{},
 	}
 
-	if PTable == nil {
-		PTable = periodictable.MakePeriodicTable(minimalSvcs.Log)
+	if pTable == nil {
+		pTable = periodictable.MakePeriodicTable(minimalSvcs.Log)
 	}
 	return runner, nil
+}
+
+func GetPTableStatic(minimalSvcs *services.APIServices) *periodictable.PeriodicTableDB {
+	if pTable == nil {
+		pTable = periodictable.MakePeriodicTable(minimalSvcs.Log)
+	}
+	return pTable
+}
+
+func (e *expressionRunner) GetPTable() *periodictable.PeriodicTableDB {
+	// If expressionRunner has been created already, assume pTable is available
+	return pTable
 }
 
 func (e *expressionRunner) Run(luaSourceCode string) (*PMCDataValues, error) {

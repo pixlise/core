@@ -62,7 +62,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version: "1.24.5"
+          go-version: "1.25.0"
       - name: Generate VIPS lib
         run: |
           echo "Installing libvips quietly..."
@@ -81,23 +81,30 @@ jobs:
 
       - name: Build executables
         run: |
+          rm -rf ./_out/*
           mkdir -p _out
           echo "Building executables for version: ${BUILD_VERSION}, sha: ${GITHUB_SHA}..."
-          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v4/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v4/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/pixlise-api-linux ./internal/api
-          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v4/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v4/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/api-integration-test ./internal/cmd-line-tools/api-integration-test
-          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v4/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v4/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/bootstrap ./internal/lambdas/data-import
-          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v4/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v4/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/pixlise-job-node ./internal/cmd-line-tools/job-node
+          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v5/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v5/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/pixlise-api-linux ./internal/api
+          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v5/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v5/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/api-integration-test ./internal/cmd-line-tools/api-integration-test
+          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v5/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v5/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/bootstrap ./internal/lambdas/data-import
+          GOOS=linux GOARCH=amd64 go build -ldflags "-X 'github.com/pixlise/core/v5/api/services.ApiVersion=${BUILD_VERSION}' -X 'github.com/pixlise/core/v5/api/services.GitHash=${GITHUB_SHA}'" -o ./_out/pixlise-job-node ./internal/cmd-line-tools/job-node
           echo "Copy AWS PEM for builds..."
           wget https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -O global-bundle.pem
           cp ./global-bundle.pem ./_out/
+          cp ./prebuilt-binaries/libvips.so.42.18.1 ./_out/libvips.so.42
+          cp ./prebuilt-binaries/libexpat.so.1 ./_out/libexpat.so.1
+          cp ./prebuilt-binaries/libjpeg.so.62.3.0 ./_out/libjpeg.so.62
+          cp ./prebuilt-binaries/libpng16.so.16.37.0 ./_out/libpng16.so.16
+          echo "Completed build output directory:"
+          ls -alh ./_out/
         env:
           BUILD_VERSION: ${{ needs.version.outputs.version }}
       - name: Copy docker build related files
         run: |
           mkdir -p _out-docker
           cp ./Dockerfile ./_out-docker/
-          cp ./beam-tool/BGT ./_out-docker/
-          cp ./beam-tool/Geometry_PIXL_EM_Landing_25Jan2021.csv ./_out-docker/
+          cp ./prebuilt-binaries/beam-tool/BGT ./_out-docker/
+          cp ./prebuilt-binaries/beam-tool/Geometry_PIXL_EM_Landing_25Jan2021.csv ./_out-docker/
       - uses: actions/upload-artifact@v7
         with:
           name: generated-files
@@ -140,7 +147,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version: "1.24.5"
+          go-version: "1.25.0"
       - name: Start MongoDB
         uses: supercharge/mongodb-github-action@1.12.1
         with:
@@ -239,7 +246,8 @@ jobs:
         run: |
           cd _out
           mkdir -p dataimport integrationtest
-          zip -q dataimport/dataimport-linux-${{ needs.version.outputs.version }}.zip global-bundle.pem bootstrap
+
+          zip -q dataimport/dataimport-linux-${{ needs.version.outputs.version }}.zip global-bundle.pem libvips.so.42 libexpat.so.1 libjpeg.so.62 libpng16.so.16 bootstrap
           rm bootstrap
 
           mv pixlise-job-node pixlise-job-node-${{ needs.version.outputs.version }}

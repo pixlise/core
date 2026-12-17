@@ -6,12 +6,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/api/sessionuser"
-	"github.com/pixlise/core/v4/api/ws/wsHelpers"
-	"github.com/pixlise/core/v4/core/logger"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/api/sessionuser"
+	"github.com/pixlise/core/v5/api/ws/wsHelpers"
+	"github.com/pixlise/core/v5/core/logger"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
@@ -64,7 +64,7 @@ func RunAutoQuantifications(scanId string, svcs *services.APIServices, onlyIfNot
 		return
 	}
 
-	pmcs, err := ReadQuantifiablePMCs(exprPB, scanId, svcs.Log)
+	pmcs, err := ReadQuantifiablePMCs(exprPB, scanId, true, svcs.Log)
 	if err != nil {
 		svcs.Log.Errorf("%v", scanId, err)
 		return
@@ -128,17 +128,52 @@ func getExistingAutoQuants(scanId string, allNames []string, mongoDB *mongo.Data
 	return existingNames, nil
 }
 
-func ReadQuantifiablePMCs(exprPB *protos.Experiment, scanId string, logger logger.ILogger) ([]int32, error) {
+func ReadQuantifiablePMCs(exprPB *protos.Experiment, scanId string, onlyCheckPseudo bool, logger logger.ILogger) ([]int32, error) {
+	readTypeIdx := -1
+	for c, l := range exprPB.MetaLabels {
+		if l == "READTYPE" {
+			readTypeIdx = c
+			break
+		}
+	}
+
+	if readTypeIdx < 0 {
+		return []int32{}, fmt.Errorf("Failed to find meta label index for READTYPE")
+	}
+
 	pmcs := []int32{}
 
 	for _, loc := range exprPB.Locations {
 		pmc, err := strconv.Atoi(loc.Id)
 		if err != nil {
-			logger.Errorf("AutoQuant: Failed to read PMC %v from scan %v. Skipping...", loc.Id, scanId)
+			logger.Errorf("ReadQuantifiablePMCs: Failed to read PMC %v from scan %v. Skipping...", loc.Id, scanId)
 			continue
 		}
 
+		// Was using this as short-hand to figuring out if there are normal spectra in this PMC
+		// but this failed quickly when we got a partial down-link without pseudo-intensities but
+		// spectra are somehow down!
+		quantable := false
 		if len(loc.PseudoIntensities) > 0 && len(loc.PseudoIntensities[0].ElementIntensities) > 0 {
+			quantable = true
+		} else if !onlyCheckPseudo {
+			for _, det := range loc.Detectors {
+				for _, meta := range det.Meta {
+					if meta.LabelIdx == int32(readTypeIdx) {
+						if meta.Svalue == "Normal" || meta.Ivalue == int32(protos.SpectrumType_SPECTRUM_NORMAL) {
+							quantable = true
+							break
+						}
+					}
+				}
+
+				if quantable {
+					break
+				}
+			}
+		}
+
+		if quantable {
 			// We have quantifiable data for this
 			pmcs = append(pmcs, int32(pmc))
 		}

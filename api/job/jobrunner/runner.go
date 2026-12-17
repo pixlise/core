@@ -9,13 +9,13 @@ import (
 	"strings"
 	"time"
 
-	jobconfig "github.com/pixlise/core/v4/api/job/config"
-	"github.com/pixlise/core/v4/api/quantification"
-	"github.com/pixlise/core/v4/core/client"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
-	"github.com/pixlise/core/v4/core/utils"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	jobconfig "github.com/pixlise/core/v5/api/job/config"
+	"github.com/pixlise/core/v5/api/quantification"
+	"github.com/pixlise/core/v5/core/client"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
+	"github.com/pixlise/core/v5/core/utils"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 var EnvBucketName = "JOB_BUCKET"
@@ -53,7 +53,7 @@ func RunJob(jobBucket string, jobPath string, nodeIndex uint, remoteFS fileacces
 	}
 
 	// Init logger - this used to be local=stdout, cloud env=cloudwatch, but we now write all logs to stdout
-	jobLog := &logger.StdOutLogger{}
+	jobLog := logger.MakeStdOutLogger(false)
 	jobLog.Infof("Running job from s3://%v/%v for node %v", jobBucket, jobPath, nodeIndex)
 
 	// Read config from S3 (or our local simulator!)
@@ -201,6 +201,10 @@ func RunJob(jobBucket string, jobPath string, nodeIndex uint, remoteFS fileacces
 
 	// Execute the runner function - it may start a new process, it may run locally, whatever...
 	cmdStdOut, err := runFunc(commandToRun, cfg.Args)
+	jobLog.Infof("Result of running command - err: %v\n", err)
+	jobLog.Infof("Result of running command - stdout: %v\n", cmdStdOut)
+	os.Stdout.Sync()
+
 	if err != nil {
 		outErr := fmt.Errorf("Job %v failed: %v", cfg.JobId, err)
 		jobLog.Errorf("%v", outErr)

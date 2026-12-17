@@ -25,9 +25,9 @@ import (
 	"fmt"
 	"path"
 
-	"github.com/pixlise/core/v4/api/filepaths"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	"github.com/pixlise/core/v4/core/logger"
+	"github.com/pixlise/core/v5/api/filepaths"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	"github.com/pixlise/core/v5/core/logger"
 )
 
 func AddToDatasetArchive(remoteFS fileaccess.FileAccess, log logger.ILogger, datasetBucket string, sourceBucket string, sourceFilePath string) (bool, error) {
@@ -42,13 +42,12 @@ func AddToDatasetArchive(remoteFS fileaccess.FileAccess, log logger.ILogger, dat
 	exists, _, err := remoteFS.ObjectExists(datasetBucket, writePath)
 
 	if err != nil {
-		err = fmt.Errorf("Failed to check if incoming file exists in archive. Incoming: \"s3://%v/%v\", Destination: \"s3://%v/%v\"", sourceBucket, sourceFilePath, datasetBucket, writePath)
-		log.Errorf("%v", err)
+		err = fmt.Errorf("Failed to check if incoming file exists in archive. Incoming: \"s3://%v/%v\", Destination: \"s3://%v/%v\". Error: %v", sourceBucket, sourceFilePath, datasetBucket, writePath, err)
 	} else if !exists {
 		// If the file is confirmed to exist already, we don't write it to the archive and processing should stop (we return exists flag out of here)
 		err = remoteFS.CopyObject(sourceBucket, sourceFilePath, datasetBucket, writePath)
 		if err != nil {
-			err = fmt.Errorf("Failed to archive incoming file: \"s3://%v/%v\"", sourceBucket, sourceFilePath)
+			err = fmt.Errorf("Failed to archive incoming file: \"s3://%v/%v\". Error: %v", sourceBucket, sourceFilePath, err)
 		}
 	}
 

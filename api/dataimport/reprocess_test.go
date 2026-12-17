@@ -22,25 +22,26 @@ import (
 )
 
 // Trigger for a manual dataset regeneration (user clicks save button on dataset edit page)
-func Example_decodeImportTrigger_Manual() {
+func Example_dataimport_DecodeImportTrigger_Manual() {
 	trigger := `{
 	"datasetID": "189137412",
 	"jobID": "dataimport-zmzddoytch2krd7n"
 }`
 
-	sourceBucket, sourceFilePath, datasetID, jobId, err := decodeImportTrigger([]byte(trigger))
-	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, jobId, err)
+	sourceBucket, sourceFilePath, datasetID, jobId, ts, err := DecodeImportTrigger([]byte(trigger))
+	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob: \"%v\"\nTimestamp: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, jobId, ts, err)
 
 	// Output:
 	// Source Bucket: ""
 	// Source file: ""
 	// Dataset: "189137412"
 	// Job: "dataimport-zmzddoytch2krd7n"
+	// Timestamp: "0001-01-01 00:00:00 +0000 UTC"
 	// Err: "<nil>"
 }
 
 // Trigger from when a new zip arrives from the pipeline
-func Example_decodeImportTrigger_OCS() {
+func Example_dataimport_DecodeImportTrigger_OCS() {
 	trigger := `{
     "Records": [
         {
@@ -80,21 +81,22 @@ func Example_decodeImportTrigger_OCS() {
     ]
 }`
 
-	sourceBucket, sourceFilePath, datasetID, logID, err := decodeImportTrigger([]byte(trigger))
+	sourceBucket, sourceFilePath, datasetID, logID, ts, err := DecodeImportTrigger([]byte(trigger))
 
 	// NOTE: we're only checking the length of the log ID because it's a timestamp+random chars. Other code has this stubbed out but here it's probably sufficient
-	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nLog Str Len: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, len(logID), err)
+	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nLog Str Len: \"%v\"\nTimestamp: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, len(logID), ts, err)
 
 	// Output:
 	// Source Bucket: "prodpipeline-rawdata202c7bd0-o40ktu17o2oj"
 	// Source file: "189137412-07-09-2022-10-07-57.zip"
 	// Dataset: "189137412"
 	// Log Str Len: "43"
+	// Timestamp: "2022-09-16 09:10:28.417 +0000 UTC"
 	// Err: "<nil>"
 }
 
 // Trigger from when a new zip arrives from the pipeline
-func Example_decodeImportTrigger_OCS2() {
+func Example_dataimport_DecodeImportTrigger_OCS2() {
 	trigger := `{
     "Records": [
         {
@@ -134,21 +136,22 @@ func Example_decodeImportTrigger_OCS2() {
     ]
 }`
 
-	sourceBucket, sourceFilePath, datasetID, jobID, err := decodeImportTrigger([]byte(trigger))
+	sourceBucket, sourceFilePath, datasetID, jobID, ts, err := DecodeImportTrigger([]byte(trigger))
 
 	// NOTE: we're only checking the length of the log ID because it's a timestamp+random chars. Other code has this stubbed out but here it's probably sufficient
-	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob Str Len: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, len(jobID), err)
+	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob Str Len: \"%v\"\nTimestamp: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, len(jobID), ts, err)
 
 	// Output:
 	// Source Bucket: "prodpipeline-rawdata202c7bd0-o40ktu17o2oj"
 	// Source file: "197329413-25-09-2022-14-33-39.zip"
 	// Dataset: "197329413"
 	// Job Str Len: "43"
+	// Timestamp: "2022-09-25 14:33:49.456 +0000 UTC"
 	// Err: "<nil>"
 }
 
 // Trigger from when a new zip arrives from the pipeline but pipeline stores it in a subdir of the bucket
-func Example_decodeImportTrigger_OCS3() {
+func Example_dataimport_DecodeImportTrigger_OCS3() {
 	trigger := `{
     "Records": [
         {
@@ -188,84 +191,89 @@ func Example_decodeImportTrigger_OCS3() {
     ]
 }`
 
-	sourceBucket, sourceFilePath, datasetID, jobID, err := decodeImportTrigger([]byte(trigger))
+	sourceBucket, sourceFilePath, datasetID, jobID, ts, err := DecodeImportTrigger([]byte(trigger))
 
 	// NOTE: we're only checking the length of the log ID because it's a timestamp+random chars. Other code has this stubbed out but here it's probably sufficient
-	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob Str Len: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, len(jobID), err)
+	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob Str Len: \"%v\"\nTimestamp: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, len(jobID), ts, err)
 
 	// Output:
 	// Source Bucket: "prodpipeline-rawdata202c7bd0-o40ktu17o2oj"
 	// Source file: "data/197329413-25-09-2022-14-33-39.zip"
 	// Dataset: "197329413"
 	// Job Str Len: "43"
+	// Timestamp: "2022-09-25 14:33:49.456 +0000 UTC"
 	// Err: "<nil>"
 }
 
-func Example_decodeImportTrigger_ManualBadMsg() {
+func Example_dataimport_DecodeImportTrigger_ManualBadMsg() {
 	trigger := `{
 	"weird": "message"
 }`
 
-	sourceBucket, sourceFilePath, datasetID, jobID, err := decodeImportTrigger([]byte(trigger))
-	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, jobID, err)
+	sourceBucket, sourceFilePath, datasetID, jobID, ts, err := DecodeImportTrigger([]byte(trigger))
+	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob: \"%v\"\nTimestamp: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, jobID, ts, err)
 
 	// Output:
 	// Source Bucket: ""
 	// Source file: ""
 	// Dataset: ""
 	// Job: ""
+	// Timestamp: "0001-01-01 00:00:00 +0000 UTC"
 	// Err: "Unexpected or no message type embedded in triggering SNS message"
 }
 
-func Example_decodeImportTrigger_ManualBadDatasetID() {
+func Example_dataimport_DecodeImportTrigger_ManualBadDatasetID() {
 	trigger := `{
 	"datasetID": "",
 	"jobID": "dataimport-zmzddoytch2krd7n"
 }`
 
-	sourceBucket, sourceFilePath, datasetID, jobID, err := decodeImportTrigger([]byte(trigger))
-	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, jobID, err)
+	sourceBucket, sourceFilePath, datasetID, jobID, ts, err := DecodeImportTrigger([]byte(trigger))
+	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob: \"%v\"\nTimestamp: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, jobID, ts, err)
 
 	// Output:
 	// Source Bucket: ""
 	// Source file: ""
 	// Dataset: ""
 	// Job: ""
+	// Timestamp: "0001-01-01 00:00:00 +0000 UTC"
 	// Err: "Failed to find dataset ID in reprocess trigger"
 }
 
-func Example_decodeImportTrigger_ManualBadLogID() {
+func Example_dataimport_DecodeImportTrigger_ManualBadLogID() {
 	trigger := `{
 		"datasetID": "qwerty"
 	}`
 
-	sourceBucket, sourceFilePath, datasetID, jobID, err := decodeImportTrigger([]byte(trigger))
-	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, jobID, err)
+	sourceBucket, sourceFilePath, datasetID, jobID, ts, err := DecodeImportTrigger([]byte(trigger))
+	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob: \"%v\"\nTimestamp: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, jobID, ts, err)
 
 	// Output:
 	// Source Bucket: ""
 	// Source file: ""
 	// Dataset: ""
 	// Job: ""
+	// Timestamp: "0001-01-01 00:00:00 +0000 UTC"
 	// Err: "Failed to find job ID in reprocess trigger"
 }
 
-func Example_decodeImportTrigger_OCS_Error() {
+func Example_dataimport_DecodeImportTrigger_OCS_Error() {
 	trigger := `{
 		"Records": []
 }`
-	sourceBucket, sourceFilePath, datasetID, jobID, err := decodeImportTrigger([]byte(trigger))
-	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, jobID, err)
+	sourceBucket, sourceFilePath, datasetID, jobID, ts, err := DecodeImportTrigger([]byte(trigger))
+	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob: \"%v\"\nTimestamp: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, jobID, ts, err)
 
 	// Output:
 	// Source Bucket: ""
 	// Source file: ""
 	// Dataset: ""
 	// Job: ""
+	// Timestamp: "0001-01-01 00:00:00 +0000 UTC"
 	// Err: "Unexpected or no message type embedded in triggering SNS message"
 }
 
-func Example_decodeImportTrigger_OCS_BadEventType() {
+func Example_dataimport_DecodeImportTrigger_OCS_BadEventType() {
 	trigger := `{
     "Records": [
         {
@@ -288,13 +296,14 @@ func Example_decodeImportTrigger_OCS_BadEventType() {
     ]
 }`
 
-	sourceBucket, sourceFilePath, datasetID, jobID, err := decodeImportTrigger([]byte(trigger))
-	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, jobID, err)
+	sourceBucket, sourceFilePath, datasetID, jobID, ts, err := DecodeImportTrigger([]byte(trigger))
+	fmt.Printf("Source Bucket: \"%v\"\nSource file: \"%v\"\nDataset: \"%v\"\nJob: \"%v\"\nTimestamp: \"%v\"\nErr: \"%v\"\n", sourceBucket, sourceFilePath, datasetID, jobID, ts, err)
 
 	// Output:
 	// Source Bucket: ""
 	// Source file: ""
 	// Dataset: ""
 	// Job: ""
+	// Timestamp: "0001-01-01 00:00:00 +0000 UTC"
 	// Err: "Failed to decode dataset import trigger: Failed to decode sqs body to an S3 event: unexpected end of JSON input"
 }
