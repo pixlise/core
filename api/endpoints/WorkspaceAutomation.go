@@ -9,12 +9,12 @@ import (
 	"path"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/dbCollections"
-	queryparams "github.com/pixlise/core/v4/api/endpoints/query-params"
-	apiRouter "github.com/pixlise/core/v4/api/router"
-	"github.com/pixlise/core/v4/api/ws/wsHelpers"
-	"github.com/pixlise/core/v4/core/errorwithstatus"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	queryparams "github.com/pixlise/core/v5/api/endpoints/query-params"
+	apiRouter "github.com/pixlise/core/v5/api/router"
+	"github.com/pixlise/core/v5/api/ws/wsHelpers"
+	"github.com/pixlise/core/v5/core/errorwithstatus"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
 )

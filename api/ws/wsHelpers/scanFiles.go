@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/pixlise/core/v4/api/dbCollections"
-	"github.com/pixlise/core/v4/api/services"
-	"github.com/pixlise/core/v4/core/errorwithstatus"
-	"github.com/pixlise/core/v4/core/fileaccess"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/dbCollections"
+	"github.com/pixlise/core/v5/api/services"
+	"github.com/pixlise/core/v5/core/errorwithstatus"
+	"github.com/pixlise/core/v5/core/fileaccess"
+	protos "github.com/pixlise/core/v5/generated-protos"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"
 )

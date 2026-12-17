@@ -3,9 +3,9 @@ package wsHelpers
 import (
 	"path"
 
-	"github.com/pixlise/core/v4/api/filepaths"
-	"github.com/pixlise/core/v4/api/services"
-	protos "github.com/pixlise/core/v4/generated-protos"
+	"github.com/pixlise/core/v5/api/filepaths"
+	"github.com/pixlise/core/v5/api/services"
+	protos "github.com/pixlise/core/v5/generated-protos"
 )
 
 const WorkspaceAutomationNameMaxLength = 100
