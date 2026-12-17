@@ -35,6 +35,7 @@ const SourceRepositoriesName = "sourceRepositories"
 const RegionsOfInterestName = "regionsOfInterest"
 const ScanAutoShareName = "scanAutoShare"
 const ScanDefaultImagesName = "scanDefaultImages"
+const ScanFilesName = "scanFiles"
 const ScansName = "scans"
 const ScreenConfigurationName = "screenConfigurations"
 const SelectionName = "selection"
@@ -47,6 +48,8 @@ const UserROIDisplaySettings = "userROIDisplaySettings"
 const UsersName = "users"
 const ViewStatesName = "viewStates"
 const WidgetDataName = "widgetData"
+const WorkspaceAutomationsName = "workspaceAutomations"
+const WorkspaceAutomationRunsName = "workspaceAutomationRuns"
 
 func GetAllCollections() []string {
 	return []string{
@@ -77,6 +80,7 @@ func GetAllCollections() []string {
 		RegionsOfInterestName,
 		ScanAutoShareName,
 		ScanDefaultImagesName,
+		ScanFilesName,
 		ScansName,
 		ScreenConfigurationName,
 		SelectionName,
@@ -89,6 +93,8 @@ func GetAllCollections() []string {
 		UserImpersonatorsName,
 		ViewStatesName,
 		WidgetDataName,
+		WorkspaceAutomationsName,
+		WorkspaceAutomationRunsName,
 		ConnectTempTokensName,
 		JobsName,
 		JobQueueName,
