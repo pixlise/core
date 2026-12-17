@@ -42,6 +42,9 @@ const DatasetPyramidTileCacheRoot = "Pyramid-Tile-Cache"
 const DatasetScansRoot = "Scans"
 const ScanAttachedFilesRoot = "Scan-Files"
 
+// Root directory for workspace automation files (eg PowerPoint templates)
+const WorkspaceAutomationRoot = "Workspace-Automations"
+
 func GetScanFilePath(scanID string, fileName string) string {
 	return path.Join(DatasetScansRoot, scanID, fileName)
 }

@@ -3,9 +3,11 @@ package wsHelpers
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/pixlise/core/v4/api/dbCollections"
 	"github.com/pixlise/core/v4/api/services"
+	"github.com/pixlise/core/v4/core/errorwithstatus"
 	"github.com/pixlise/core/v4/core/fileaccess"
 	protos "github.com/pixlise/core/v4/generated-protos"
 	"go.mongodb.org/mongo-driver/bson"
@@ -15,7 +17,6 @@ import (
 const ScanFileNameMaxLength = 255
 const ScanFileDescriptionMaxLength = 2000
 
-// Returns where files attached to scans are stored
 func GetScanFileStore(svcs *services.APIServices) (fileaccess.FileAccess, string) {
 	fs := svcs.ScanFilesFS
 	if fs == nil {
@@ -41,8 +42,24 @@ func ListScanFiles(ctx context.Context, scanId string, db *mongo.Database) ([]*p
 	return files, err
 }
 
-func ScanFileNameExists(ctx context.Context, scanId string, name string, ignoreFileId string, db *mongo.Database) (bool, error) {
+func CheckScanFileFolder(folder *string) error {
+	*folder = strings.TrimSpace(*folder)
+	if err := CheckStringField(folder, "folder", 0, ScanFileNameMaxLength); err != nil {
+		return err
+	}
+	if strings.ContainsAny(*folder, "/\\") || *folder == "." || *folder == ".." {
+		return errorwithstatus.MakeBadRequestError(fmt.Errorf("Folder cannot contain / or \\"))
+	}
+	return nil
+}
+
+func ScanFileNameExists(ctx context.Context, scanId string, folder string, name string, ignoreFileId string, db *mongo.Database) (bool, error) {
 	filter := bson.M{"scanid": scanId, "name": name}
+	if len(folder) > 0 {
+		filter["folder"] = folder
+	} else {
+		filter["folder"] = bson.M{"$in": bson.A{"", nil}}
+	}
 	if len(ignoreFileId) > 0 {
 		filter["_id"] = bson.M{"$ne": ignoreFileId}
 	}
@@ -51,7 +68,6 @@ func ScanFileNameExists(ctx context.Context, scanId string, name string, ignoreF
 	return count > 0, err
 }
 
-// Fills the fields that are only sent to clients, and clears the ones that should not be
 func PrepareScanFileForClient(file *protos.ScanFile, svcs *services.APIServices) {
 	file.StoragePath = ""
 

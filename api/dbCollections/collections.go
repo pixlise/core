@@ -48,6 +48,8 @@ const UserROIDisplaySettings = "userROIDisplaySettings"
 const UsersName = "users"
 const ViewStatesName = "viewStates"
 const WidgetDataName = "widgetData"
+const WorkspaceAutomationsName = "workspaceAutomations"
+const WorkspaceAutomationRunsName = "workspaceAutomationRuns"
 
 func GetAllCollections() []string {
 	return []string{
@@ -91,6 +93,8 @@ func GetAllCollections() []string {
 		UserImpersonatorsName,
 		ViewStatesName,
 		WidgetDataName,
+		WorkspaceAutomationsName,
+		WorkspaceAutomationRunsName,
 		ConnectTempTokensName,
 		JobsName,
 		JobQueueName,

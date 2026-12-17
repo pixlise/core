@@ -26,6 +26,7 @@ import (
 )
 
 const ScanFileIdentifier = "fileid"
+const ScanFileFolderIdentifier = "folder"
 
 const MaxScanFileSizeBytes = 250 * 1024 * 1024
 
@@ -77,6 +78,11 @@ func PutScanFile(params apiRouter.ApiHandlerGenericParams) error {
 		return err
 	}
 
+	folder := params.PathParams[ScanFileFolderIdentifier]
+	if err := wsHelpers.CheckScanFileFolder(&folder); err != nil {
+		return err
+	}
+
 	if params.Request.ContentLength > MaxScanFileSizeBytes {
 		return errorwithstatus.MakeStatusError(http.StatusRequestEntityTooLarge, fmt.Errorf("File is too large, maximum size is %v MB", MaxScanFileSizeBytes/1024/1024))
 	}
@@ -86,12 +92,12 @@ func PutScanFile(params apiRouter.ApiHandlerGenericParams) error {
 		return err
 	}
 
-	exists, err := wsHelpers.ScanFileNameExists(ctx, scanId, fileName, "", params.Svcs.MongoDB)
+	exists, err := wsHelpers.ScanFileNameExists(ctx, scanId, folder, fileName, "", params.Svcs.MongoDB)
 	if err != nil {
 		return err
 	}
 	if exists {
-		return errorwithstatus.MakeStatusError(http.StatusConflict, fmt.Errorf("A file named \"%v\" already exists for this scan", fileName))
+		return errorwithstatus.MakeStatusError(http.StatusConflict, fmt.Errorf("A file named \"%v\" already exists in this folder", fileName))
 	}
 
 	fs, bucket := wsHelpers.GetScanFileStore(params.Svcs)
@@ -118,6 +124,7 @@ func PutScanFile(params apiRouter.ApiHandlerGenericParams) error {
 		Id:              fileId,
 		ScanId:          scanId,
 		Name:            fileName,
+		Folder:          folder,
 		ContentType:     getScanFileContentType(fileName, params.Request.Header.Get("Content-Type")),
 		SizeBytes:       uint64(sizeBytes),
 		CreatorUserId:   userId,

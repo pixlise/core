@@ -37,7 +37,9 @@ type ScanFile struct {
 	// Where the API stored the file, not sent to clients
 	StoragePath string `protobuf:"bytes,10,opt,name=storagePath,proto3" json:"storagePath,omitempty"`
 	// Only sent out by API, not stored in DB this way
-	Creator       *UserInfo `protobuf:"bytes,11,opt,name=creator,proto3" json:"creator,omitempty" bson:"-"`  
+	Creator *UserInfo `protobuf:"bytes,11,opt,name=creator,proto3" json:"creator,omitempty" bson:"-"`  
+	// Optional folder the file is shown in, empty means top level
+	Folder        string `protobuf:"bytes,12,opt,name=folder,proto3" json:"folder,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -149,12 +151,19 @@ func (x *ScanFile) GetCreator() *UserInfo {
 	return nil
 }
 
+func (x *ScanFile) GetFolder() string {
+	if x != nil {
+		return x.Folder
+	}
+	return ""
+}
+
 var File_scan_file_proto protoreflect.FileDescriptor
 
 const file_scan_file_proto_rawDesc = "" +
 	"\n" +
 	"\x0fscan-file.proto\x1a\n" +
-	"user.proto\"\xe7\x02\n" +
+	"user.proto\"\xff\x02\n" +
 	"\bScanFile\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06scanId\x18\x02 \x01(\tR\x06scanId\x12\x12\n" +
@@ -167,7 +176,8 @@ const file_scan_file_proto_rawDesc = "" +
 	"\x0fmodifiedUnixSec\x18\t \x01(\rR\x0fmodifiedUnixSec\x12 \n" +
 	"\vstoragePath\x18\n" +
 	" \x01(\tR\vstoragePath\x12#\n" +
-	"\acreator\x18\v \x01(\v2\t.UserInfoR\acreatorB\n" +
+	"\acreator\x18\v \x01(\v2\t.UserInfoR\acreator\x12\x16\n" +
+	"\x06folder\x18\f \x01(\tR\x06folderB\n" +
 	"Z\b.;protosb\x06proto3"
 
 var (

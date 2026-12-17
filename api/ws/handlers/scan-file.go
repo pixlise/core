@@ -84,7 +84,7 @@ func HandleScanFileWriteReq(req *protos.ScanFileWriteReq, hctx wsHelpers.Handler
 	}
 
 	if req.Name != file.Name {
-		exists, err := wsHelpers.ScanFileNameExists(ctx, file.ScanId, req.Name, file.Id, hctx.Svcs.MongoDB)
+		exists, err := wsHelpers.ScanFileNameExists(ctx, file.ScanId, file.Folder, req.Name, file.Id, hctx.Svcs.MongoDB)
 		if err != nil {
 			return nil, err
 		}

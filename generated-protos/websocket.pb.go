@@ -467,6 +467,16 @@ type WSMessage struct {
 	//	*WSMessage_WidgetMetadataGetResp
 	//	*WSMessage_WidgetMetadataWriteReq
 	//	*WSMessage_WidgetMetadataWriteResp
+	//	*WSMessage_WorkspaceAutomationDeleteReq
+	//	*WSMessage_WorkspaceAutomationDeleteResp
+	//	*WSMessage_WorkspaceAutomationListReq
+	//	*WSMessage_WorkspaceAutomationListResp
+	//	*WSMessage_WorkspaceAutomationRunListReq
+	//	*WSMessage_WorkspaceAutomationRunListResp
+	//	*WSMessage_WorkspaceAutomationRunWriteReq
+	//	*WSMessage_WorkspaceAutomationRunWriteResp
+	//	*WSMessage_WorkspaceAutomationWriteReq
+	//	*WSMessage_WorkspaceAutomationWriteResp
 	//	*WSMessage_ZenodoDOIGetReq
 	//	*WSMessage_ZenodoDOIGetResp
 	Contents      isWSMessage_Contents `protobuf_oneof:"Contents"`
@@ -3817,6 +3827,96 @@ func (x *WSMessage) GetWidgetMetadataWriteResp() *WidgetMetadataWriteResp {
 	return nil
 }
 
+func (x *WSMessage) GetWorkspaceAutomationDeleteReq() *WorkspaceAutomationDeleteReq {
+	if x != nil {
+		if x, ok := x.Contents.(*WSMessage_WorkspaceAutomationDeleteReq); ok {
+			return x.WorkspaceAutomationDeleteReq
+		}
+	}
+	return nil
+}
+
+func (x *WSMessage) GetWorkspaceAutomationDeleteResp() *WorkspaceAutomationDeleteResp {
+	if x != nil {
+		if x, ok := x.Contents.(*WSMessage_WorkspaceAutomationDeleteResp); ok {
+			return x.WorkspaceAutomationDeleteResp
+		}
+	}
+	return nil
+}
+
+func (x *WSMessage) GetWorkspaceAutomationListReq() *WorkspaceAutomationListReq {
+	if x != nil {
+		if x, ok := x.Contents.(*WSMessage_WorkspaceAutomationListReq); ok {
+			return x.WorkspaceAutomationListReq
+		}
+	}
+	return nil
+}
+
+func (x *WSMessage) GetWorkspaceAutomationListResp() *WorkspaceAutomationListResp {
+	if x != nil {
+		if x, ok := x.Contents.(*WSMessage_WorkspaceAutomationListResp); ok {
+			return x.WorkspaceAutomationListResp
+		}
+	}
+	return nil
+}
+
+func (x *WSMessage) GetWorkspaceAutomationRunListReq() *WorkspaceAutomationRunListReq {
+	if x != nil {
+		if x, ok := x.Contents.(*WSMessage_WorkspaceAutomationRunListReq); ok {
+			return x.WorkspaceAutomationRunListReq
+		}
+	}
+	return nil
+}
+
+func (x *WSMessage) GetWorkspaceAutomationRunListResp() *WorkspaceAutomationRunListResp {
+	if x != nil {
+		if x, ok := x.Contents.(*WSMessage_WorkspaceAutomationRunListResp); ok {
+			return x.WorkspaceAutomationRunListResp
+		}
+	}
+	return nil
+}
+
+func (x *WSMessage) GetWorkspaceAutomationRunWriteReq() *WorkspaceAutomationRunWriteReq {
+	if x != nil {
+		if x, ok := x.Contents.(*WSMessage_WorkspaceAutomationRunWriteReq); ok {
+			return x.WorkspaceAutomationRunWriteReq
+		}
+	}
+	return nil
+}
+
+func (x *WSMessage) GetWorkspaceAutomationRunWriteResp() *WorkspaceAutomationRunWriteResp {
+	if x != nil {
+		if x, ok := x.Contents.(*WSMessage_WorkspaceAutomationRunWriteResp); ok {
+			return x.WorkspaceAutomationRunWriteResp
+		}
+	}
+	return nil
+}
+
+func (x *WSMessage) GetWorkspaceAutomationWriteReq() *WorkspaceAutomationWriteReq {
+	if x != nil {
+		if x, ok := x.Contents.(*WSMessage_WorkspaceAutomationWriteReq); ok {
+			return x.WorkspaceAutomationWriteReq
+		}
+	}
+	return nil
+}
+
+func (x *WSMessage) GetWorkspaceAutomationWriteResp() *WorkspaceAutomationWriteResp {
+	if x != nil {
+		if x, ok := x.Contents.(*WSMessage_WorkspaceAutomationWriteResp); ok {
+			return x.WorkspaceAutomationWriteResp
+		}
+	}
+	return nil
+}
+
 func (x *WSMessage) GetZenodoDOIGetReq() *ZenodoDOIGetReq {
 	if x != nil {
 		if x, ok := x.Contents.(*WSMessage_ZenodoDOIGetReq); ok {
@@ -5299,6 +5399,46 @@ type WSMessage_WidgetMetadataWriteResp struct {
 	WidgetMetadataWriteResp *WidgetMetadataWriteResp `protobuf:"bytes,335,opt,name=widgetMetadataWriteResp,proto3,oneof"`
 }
 
+type WSMessage_WorkspaceAutomationDeleteReq struct {
+	WorkspaceAutomationDeleteReq *WorkspaceAutomationDeleteReq `protobuf:"bytes,410,opt,name=workspaceAutomationDeleteReq,proto3,oneof"`
+}
+
+type WSMessage_WorkspaceAutomationDeleteResp struct {
+	WorkspaceAutomationDeleteResp *WorkspaceAutomationDeleteResp `protobuf:"bytes,411,opt,name=workspaceAutomationDeleteResp,proto3,oneof"`
+}
+
+type WSMessage_WorkspaceAutomationListReq struct {
+	WorkspaceAutomationListReq *WorkspaceAutomationListReq `protobuf:"bytes,412,opt,name=workspaceAutomationListReq,proto3,oneof"`
+}
+
+type WSMessage_WorkspaceAutomationListResp struct {
+	WorkspaceAutomationListResp *WorkspaceAutomationListResp `protobuf:"bytes,413,opt,name=workspaceAutomationListResp,proto3,oneof"`
+}
+
+type WSMessage_WorkspaceAutomationRunListReq struct {
+	WorkspaceAutomationRunListReq *WorkspaceAutomationRunListReq `protobuf:"bytes,414,opt,name=workspaceAutomationRunListReq,proto3,oneof"`
+}
+
+type WSMessage_WorkspaceAutomationRunListResp struct {
+	WorkspaceAutomationRunListResp *WorkspaceAutomationRunListResp `protobuf:"bytes,415,opt,name=workspaceAutomationRunListResp,proto3,oneof"`
+}
+
+type WSMessage_WorkspaceAutomationRunWriteReq struct {
+	WorkspaceAutomationRunWriteReq *WorkspaceAutomationRunWriteReq `protobuf:"bytes,416,opt,name=workspaceAutomationRunWriteReq,proto3,oneof"`
+}
+
+type WSMessage_WorkspaceAutomationRunWriteResp struct {
+	WorkspaceAutomationRunWriteResp *WorkspaceAutomationRunWriteResp `protobuf:"bytes,417,opt,name=workspaceAutomationRunWriteResp,proto3,oneof"`
+}
+
+type WSMessage_WorkspaceAutomationWriteReq struct {
+	WorkspaceAutomationWriteReq *WorkspaceAutomationWriteReq `protobuf:"bytes,418,opt,name=workspaceAutomationWriteReq,proto3,oneof"`
+}
+
+type WSMessage_WorkspaceAutomationWriteResp struct {
+	WorkspaceAutomationWriteResp *WorkspaceAutomationWriteResp `protobuf:"bytes,419,opt,name=workspaceAutomationWriteResp,proto3,oneof"`
+}
+
 type WSMessage_ZenodoDOIGetReq struct {
 	ZenodoDOIGetReq *ZenodoDOIGetReq `protobuf:"bytes,240,opt,name=zenodoDOIGetReq,proto3,oneof"`
 }
@@ -6037,6 +6177,26 @@ func (*WSMessage_WidgetMetadataWriteReq) isWSMessage_Contents() {}
 
 func (*WSMessage_WidgetMetadataWriteResp) isWSMessage_Contents() {}
 
+func (*WSMessage_WorkspaceAutomationDeleteReq) isWSMessage_Contents() {}
+
+func (*WSMessage_WorkspaceAutomationDeleteResp) isWSMessage_Contents() {}
+
+func (*WSMessage_WorkspaceAutomationListReq) isWSMessage_Contents() {}
+
+func (*WSMessage_WorkspaceAutomationListResp) isWSMessage_Contents() {}
+
+func (*WSMessage_WorkspaceAutomationRunListReq) isWSMessage_Contents() {}
+
+func (*WSMessage_WorkspaceAutomationRunListResp) isWSMessage_Contents() {}
+
+func (*WSMessage_WorkspaceAutomationRunWriteReq) isWSMessage_Contents() {}
+
+func (*WSMessage_WorkspaceAutomationRunWriteResp) isWSMessage_Contents() {}
+
+func (*WSMessage_WorkspaceAutomationWriteReq) isWSMessage_Contents() {}
+
+func (*WSMessage_WorkspaceAutomationWriteResp) isWSMessage_Contents() {}
+
 func (*WSMessage_ZenodoDOIGetReq) isWSMessage_Contents() {}
 
 func (*WSMessage_ZenodoDOIGetResp) isWSMessage_Contents() {}
@@ -6045,7 +6205,7 @@ var File_websocket_proto protoreflect.FileDescriptor
 
 const file_websocket_proto_rawDesc = "" +
 	"\n" +
-	"\x0fwebsocket.proto\x1a\x1adetector-config-msgs.proto\x1a$diffraction-detected-peak-msgs.proto\x1a\x1ddiffraction-manual-msgs.proto\x1a\x1ddiffraction-status-msgs.proto\x1a\x16element-set-msgs.proto\x1a\x11export-msgs.proto\x1a\x1bexpression-group-msgs.proto\x1a\x15expression-msgs.proto\x1a\x1fexpression-calculate-msgs.proto\x1a\x1fimage-3d-model-point-msgs.proto\x1a\x1eimage-beam-location-msgs.proto\x1a\x10image-msgs.proto\x1a\x18image-pyramid-msgs.proto\x1a\x0ejob-msgs.proto\x1a\x0elog-msgs.proto\x1a\x16memoisation-msgs.proto\x1a\x11module-msgs.proto\x1a\x1bownership-access-msgs.proto\x1a\x12piquant-msgs.proto\x1a\x1dpseudo-intensities-msgs.proto\x1a\x1bquantification-create.proto\x1a$quantification-management-msgs.proto\x1a\x1fquantification-multi-msgs.proto\x1a#quantification-retrieval-msgs.proto\x1a quantification-upload-msgs.proto\x1a\x0eroi-msgs.proto\x1a\x1dscan-beam-location-msgs.proto\x1a\x1escan-entry-metadata-msgs.proto\x1a\x15scan-entry-msgs.proto\x1a\x1dscan-entry-polygon-msgs.proto\x1a\x14scan-file-msgs.proto\x1a\x0fscan-msgs.proto\x1a\x1aselection-pixel-msgs.proto\x1a\x1aselection-entry-msgs.proto\x1a\x13spectrum-msgs.proto\x1a\x17notification-msgs.proto\x1a\x0etag-msgs.proto\x1a\x0ftest-msgs.proto\x1a user-group-management-msgs.proto\x1a\x1cuser-group-admins-msgs.proto\x1a\x1duser-group-joining-msgs.proto\x1a user-group-membership-msgs.proto\x1a\x1fuser-group-retrieval-msgs.proto\x1a\x1auser-management-msgs.proto\x1a\x0fuser-msgs.proto\x1a$user-notification-setting-msgs.proto\x1a\x0edoi-msgs.proto\x1a\x1fscreen-configuration-msgs.proto\x1a\x16widget-data-msgs.proto\x1a\fsystem.proto\x1a\x15references-msgs.proto\x1a\x15repository-msgs.proto\"\xf0\xe2\x01\n" +
+	"\x0fwebsocket.proto\x1a\x1adetector-config-msgs.proto\x1a$diffraction-detected-peak-msgs.proto\x1a\x1ddiffraction-manual-msgs.proto\x1a\x1ddiffraction-status-msgs.proto\x1a\x16element-set-msgs.proto\x1a\x11export-msgs.proto\x1a\x1bexpression-group-msgs.proto\x1a\x15expression-msgs.proto\x1a\x1fexpression-calculate-msgs.proto\x1a\x1fimage-3d-model-point-msgs.proto\x1a\x1eimage-beam-location-msgs.proto\x1a\x10image-msgs.proto\x1a\x18image-pyramid-msgs.proto\x1a\x0ejob-msgs.proto\x1a\x0elog-msgs.proto\x1a\x16memoisation-msgs.proto\x1a\x11module-msgs.proto\x1a\x1bownership-access-msgs.proto\x1a\x12piquant-msgs.proto\x1a\x1dpseudo-intensities-msgs.proto\x1a\x1bquantification-create.proto\x1a$quantification-management-msgs.proto\x1a\x1fquantification-multi-msgs.proto\x1a#quantification-retrieval-msgs.proto\x1a quantification-upload-msgs.proto\x1a\x0eroi-msgs.proto\x1a\x1dscan-beam-location-msgs.proto\x1a\x1escan-entry-metadata-msgs.proto\x1a\x15scan-entry-msgs.proto\x1a\x1dscan-entry-polygon-msgs.proto\x1a\x14scan-file-msgs.proto\x1a\x0fscan-msgs.proto\x1a\x1aselection-pixel-msgs.proto\x1a\x1aselection-entry-msgs.proto\x1a\x13spectrum-msgs.proto\x1a\x17notification-msgs.proto\x1a\x0etag-msgs.proto\x1a\x0ftest-msgs.proto\x1a user-group-management-msgs.proto\x1a\x1cuser-group-admins-msgs.proto\x1a\x1duser-group-joining-msgs.proto\x1a user-group-membership-msgs.proto\x1a\x1fuser-group-retrieval-msgs.proto\x1a\x1auser-management-msgs.proto\x1a\x0fuser-msgs.proto\x1a$user-notification-setting-msgs.proto\x1a\x0edoi-msgs.proto\x1a\x1fscreen-configuration-msgs.proto\x1a\x16widget-data-msgs.proto\x1a\fsystem.proto\x1a\x15references-msgs.proto\x1a\x15repository-msgs.proto\x1a\x1fworkspace-automation-msgs.proto\"\xfb\xea\x01\n" +
 	"\tWSMessage\x12\x14\n" +
 	"\x05msgId\x18\x01 \x01(\rR\x05msgId\x12'\n" +
 	"\x06status\x18\x02 \x01(\x0e2\x0f.ResponseStatusR\x06status\x12\x1c\n" +
@@ -6430,7 +6590,17 @@ const file_websocket_proto_rawDesc = "" +
 	"\x14widgetMetadataGetReq\x18\xcc\x02 \x01(\v2\x15.WidgetMetadataGetReqH\x00R\x14widgetMetadataGetReq\x12O\n" +
 	"\x15widgetMetadataGetResp\x18\xcd\x02 \x01(\v2\x16.WidgetMetadataGetRespH\x00R\x15widgetMetadataGetResp\x12R\n" +
 	"\x16widgetMetadataWriteReq\x18\xce\x02 \x01(\v2\x17.WidgetMetadataWriteReqH\x00R\x16widgetMetadataWriteReq\x12U\n" +
-	"\x17widgetMetadataWriteResp\x18\xcf\x02 \x01(\v2\x18.WidgetMetadataWriteRespH\x00R\x17widgetMetadataWriteResp\x12=\n" +
+	"\x17widgetMetadataWriteResp\x18\xcf\x02 \x01(\v2\x18.WidgetMetadataWriteRespH\x00R\x17widgetMetadataWriteResp\x12d\n" +
+	"\x1cworkspaceAutomationDeleteReq\x18\x9a\x03 \x01(\v2\x1d.WorkspaceAutomationDeleteReqH\x00R\x1cworkspaceAutomationDeleteReq\x12g\n" +
+	"\x1dworkspaceAutomationDeleteResp\x18\x9b\x03 \x01(\v2\x1e.WorkspaceAutomationDeleteRespH\x00R\x1dworkspaceAutomationDeleteResp\x12^\n" +
+	"\x1aworkspaceAutomationListReq\x18\x9c\x03 \x01(\v2\x1b.WorkspaceAutomationListReqH\x00R\x1aworkspaceAutomationListReq\x12a\n" +
+	"\x1bworkspaceAutomationListResp\x18\x9d\x03 \x01(\v2\x1c.WorkspaceAutomationListRespH\x00R\x1bworkspaceAutomationListResp\x12g\n" +
+	"\x1dworkspaceAutomationRunListReq\x18\x9e\x03 \x01(\v2\x1e.WorkspaceAutomationRunListReqH\x00R\x1dworkspaceAutomationRunListReq\x12j\n" +
+	"\x1eworkspaceAutomationRunListResp\x18\x9f\x03 \x01(\v2\x1f.WorkspaceAutomationRunListRespH\x00R\x1eworkspaceAutomationRunListResp\x12j\n" +
+	"\x1eworkspaceAutomationRunWriteReq\x18\xa0\x03 \x01(\v2\x1f.WorkspaceAutomationRunWriteReqH\x00R\x1eworkspaceAutomationRunWriteReq\x12m\n" +
+	"\x1fworkspaceAutomationRunWriteResp\x18\xa1\x03 \x01(\v2 .WorkspaceAutomationRunWriteRespH\x00R\x1fworkspaceAutomationRunWriteResp\x12a\n" +
+	"\x1bworkspaceAutomationWriteReq\x18\xa2\x03 \x01(\v2\x1c.WorkspaceAutomationWriteReqH\x00R\x1bworkspaceAutomationWriteReq\x12d\n" +
+	"\x1cworkspaceAutomationWriteResp\x18\xa3\x03 \x01(\v2\x1d.WorkspaceAutomationWriteRespH\x00R\x1cworkspaceAutomationWriteResp\x12=\n" +
 	"\x0fzenodoDOIGetReq\x18\xf0\x01 \x01(\v2\x10.ZenodoDOIGetReqH\x00R\x0fzenodoDOIGetReq\x12@\n" +
 	"\x10zenodoDOIGetResp\x18\xf1\x01 \x01(\v2\x11.ZenodoDOIGetRespH\x00R\x10zenodoDOIGetRespB\n" +
 	"\n" +
@@ -6828,8 +6998,18 @@ var file_websocket_proto_goTypes = []any{
 	(*WidgetMetadataGetResp)(nil),                    // 364: WidgetMetadataGetResp
 	(*WidgetMetadataWriteReq)(nil),                   // 365: WidgetMetadataWriteReq
 	(*WidgetMetadataWriteResp)(nil),                  // 366: WidgetMetadataWriteResp
-	(*ZenodoDOIGetReq)(nil),                          // 367: ZenodoDOIGetReq
-	(*ZenodoDOIGetResp)(nil),                         // 368: ZenodoDOIGetResp
+	(*WorkspaceAutomationDeleteReq)(nil),             // 367: WorkspaceAutomationDeleteReq
+	(*WorkspaceAutomationDeleteResp)(nil),            // 368: WorkspaceAutomationDeleteResp
+	(*WorkspaceAutomationListReq)(nil),               // 369: WorkspaceAutomationListReq
+	(*WorkspaceAutomationListResp)(nil),              // 370: WorkspaceAutomationListResp
+	(*WorkspaceAutomationRunListReq)(nil),            // 371: WorkspaceAutomationRunListReq
+	(*WorkspaceAutomationRunListResp)(nil),           // 372: WorkspaceAutomationRunListResp
+	(*WorkspaceAutomationRunWriteReq)(nil),           // 373: WorkspaceAutomationRunWriteReq
+	(*WorkspaceAutomationRunWriteResp)(nil),          // 374: WorkspaceAutomationRunWriteResp
+	(*WorkspaceAutomationWriteReq)(nil),              // 375: WorkspaceAutomationWriteReq
+	(*WorkspaceAutomationWriteResp)(nil),             // 376: WorkspaceAutomationWriteResp
+	(*ZenodoDOIGetReq)(nil),                          // 377: ZenodoDOIGetReq
+	(*ZenodoDOIGetResp)(nil),                         // 378: ZenodoDOIGetResp
 }
 var file_websocket_proto_depIdxs = []int32{
 	0,   // 0: WSMessage.status:type_name -> ResponseStatus
@@ -7198,13 +7378,23 @@ var file_websocket_proto_depIdxs = []int32{
 	364, // 363: WSMessage.widgetMetadataGetResp:type_name -> WidgetMetadataGetResp
 	365, // 364: WSMessage.widgetMetadataWriteReq:type_name -> WidgetMetadataWriteReq
 	366, // 365: WSMessage.widgetMetadataWriteResp:type_name -> WidgetMetadataWriteResp
-	367, // 366: WSMessage.zenodoDOIGetReq:type_name -> ZenodoDOIGetReq
-	368, // 367: WSMessage.zenodoDOIGetResp:type_name -> ZenodoDOIGetResp
-	368, // [368:368] is the sub-list for method output_type
-	368, // [368:368] is the sub-list for method input_type
-	368, // [368:368] is the sub-list for extension type_name
-	368, // [368:368] is the sub-list for extension extendee
-	0,   // [0:368] is the sub-list for field type_name
+	367, // 366: WSMessage.workspaceAutomationDeleteReq:type_name -> WorkspaceAutomationDeleteReq
+	368, // 367: WSMessage.workspaceAutomationDeleteResp:type_name -> WorkspaceAutomationDeleteResp
+	369, // 368: WSMessage.workspaceAutomationListReq:type_name -> WorkspaceAutomationListReq
+	370, // 369: WSMessage.workspaceAutomationListResp:type_name -> WorkspaceAutomationListResp
+	371, // 370: WSMessage.workspaceAutomationRunListReq:type_name -> WorkspaceAutomationRunListReq
+	372, // 371: WSMessage.workspaceAutomationRunListResp:type_name -> WorkspaceAutomationRunListResp
+	373, // 372: WSMessage.workspaceAutomationRunWriteReq:type_name -> WorkspaceAutomationRunWriteReq
+	374, // 373: WSMessage.workspaceAutomationRunWriteResp:type_name -> WorkspaceAutomationRunWriteResp
+	375, // 374: WSMessage.workspaceAutomationWriteReq:type_name -> WorkspaceAutomationWriteReq
+	376, // 375: WSMessage.workspaceAutomationWriteResp:type_name -> WorkspaceAutomationWriteResp
+	377, // 376: WSMessage.zenodoDOIGetReq:type_name -> ZenodoDOIGetReq
+	378, // 377: WSMessage.zenodoDOIGetResp:type_name -> ZenodoDOIGetResp
+	378, // [378:378] is the sub-list for method output_type
+	378, // [378:378] is the sub-list for method input_type
+	378, // [378:378] is the sub-list for extension type_name
+	378, // [378:378] is the sub-list for extension extendee
+	0,   // [0:378] is the sub-list for field type_name
 }
 
 func init() { file_websocket_proto_init() }
@@ -7264,6 +7454,7 @@ func file_websocket_proto_init() {
 	file_system_proto_init()
 	file_references_msgs_proto_init()
 	file_repository_msgs_proto_init()
+	file_workspace_automation_msgs_proto_init()
 	file_websocket_proto_msgTypes[0].OneofWrappers = []any{
 		(*WSMessage_BackupDBReq)(nil),
 		(*WSMessage_BackupDBResp)(nil),
@@ -7630,6 +7821,16 @@ func file_websocket_proto_init() {
 		(*WSMessage_WidgetMetadataGetResp)(nil),
 		(*WSMessage_WidgetMetadataWriteReq)(nil),
 		(*WSMessage_WidgetMetadataWriteResp)(nil),
+		(*WSMessage_WorkspaceAutomationDeleteReq)(nil),
+		(*WSMessage_WorkspaceAutomationDeleteResp)(nil),
+		(*WSMessage_WorkspaceAutomationListReq)(nil),
+		(*WSMessage_WorkspaceAutomationListResp)(nil),
+		(*WSMessage_WorkspaceAutomationRunListReq)(nil),
+		(*WSMessage_WorkspaceAutomationRunListResp)(nil),
+		(*WSMessage_WorkspaceAutomationRunWriteReq)(nil),
+		(*WSMessage_WorkspaceAutomationRunWriteResp)(nil),
+		(*WSMessage_WorkspaceAutomationWriteReq)(nil),
+		(*WSMessage_WorkspaceAutomationWriteResp)(nil),
 		(*WSMessage_ZenodoDOIGetReq)(nil),
 		(*WSMessage_ZenodoDOIGetResp)(nil),
 	}

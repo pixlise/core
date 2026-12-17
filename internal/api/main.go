@@ -152,6 +152,13 @@ func main() {
 		endpoints.GetScanFile,
 	)
 
+	router.AddGenericHandler("/workspace-automation-template", apiRouter.MakeMethodPermission("PUT", "PIXLISE_ADMIN"), endpoints.PutWorkspaceAutomationTemplate)
+	router.AddGenericHandler(
+		apiRouter.MakeEndpointPath("/workspace-automation-template/"+apiRouter.UrlStreamDownloadIndicator, endpoints.WorkspaceAutomationIdentifier),
+		apiRouter.MakeMethodPermission("GET", permission.PermPublic),
+		endpoints.GetWorkspaceAutomationTemplate,
+	)
+
 	router.AddGenericHandler("/memoise", apiRouter.MakeMethodPermission("GET", permission.PermPublic), endpoints.GetMemoise)
 	router.AddGenericHandler("/memoise", apiRouter.MakeMethodPermission("PUT", permission.PermPublic), endpoints.PutMemoise)
 
