@@ -143,6 +143,7 @@ type JobRunningConfig struct {
 	AWSSecret         string
 	NodeS3Path        string
 	RunnerDockerImage string // Docker image to run expressions, python code and PIQUANT on the back end
+	LogJobNodeToS3    bool   // Debug logging option - if all else fails, this will log the job start/end to S3 jobs bucket job
 }
 
 func homeDir() string {
