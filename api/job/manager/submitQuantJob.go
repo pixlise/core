@@ -158,7 +158,7 @@ func (jm *JobManager) internalSubmitQuantJob(
 	if len(createParams.Parameters) > 0 {
 		userArgs = createParams.Parameters
 	}
-	extraArgs := strings.Split(fmt.Sprintf("%v -t,%v", userArgs, 1 /*jm.svcs.Config.Jobs.CoresPerNode*/), " ")
+	extraArgs := strings.Split(fmt.Sprintf("%v -t,%v", userArgs, jm.svcs.Config.Jobs.PIQUANTThreads), " ")
 	/*
 		Command,
 		config_file,

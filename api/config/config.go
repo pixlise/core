@@ -136,6 +136,7 @@ type JobRunningConfig struct {
 
 	// How many nodes to run, and limits for how long they run
 	MaxNodeRunTimeSec uint32
+	PIQUANTThreads    uint
 	NodeCountOverride uint // Forces PMC list generation to create this many nodes. Mainly usable for testing.
 	MaxQuantNodes     uint // Limiting how many nodes we run simultaneously
 
@@ -257,11 +258,19 @@ func applyConfigLimits(cfg *APIConfig) {
 	}
 
 	if cfg.Jobs.MaxQuantNodes <= 0 {
-		cfg.Jobs.MaxQuantNodes = 120
+		cfg.Jobs.MaxQuantNodes = 60
 	}
 
 	if cfg.Jobs.MaxNodeRunTimeSec <= 0 {
 		cfg.Jobs.MaxNodeRunTimeSec = 30 * 60
+	}
+
+	if cfg.Jobs.PIQUANTThreads < 1 {
+		cfg.Jobs.PIQUANTThreads = 1
+	}
+
+	if cfg.Jobs.PIQUANTThreads > 64 {
+		cfg.Jobs.PIQUANTThreads = 64
 	}
 
 	if argNodeCountOverride > 0 {
