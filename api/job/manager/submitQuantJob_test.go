@@ -64,6 +64,7 @@ func initJobManagerTest(logLevel *logger.LogLevel, timestamps []int64) (string, 
 	//svcs.Config.JobRunnerDockerImage = "ghcr.io/pixlise/job-runner:latest"
 	svcs.Config.QuantExecutor = "local:" + bucketSimRoot //jobexecutor.MakeLocalExecutor(bucketSimRoot)
 	svcs.Config.Jobs.CoresPerNode = 4
+	svcs.Config.Jobs.PIQUANTThreads = 5
 	svcs.Config.ExpressionRerunIntervalSec = 600
 	svcs.Config.FileCacheDisabled = true
 	svcs.TimeStamper = &timestamper.MockTimeNowStamper{QueuedTimeStamps: timestamps}
@@ -248,7 +249,7 @@ func Example_jobmanager_SubmitQuantJob_Naltsos() {
 	//     "Fe,Ca",
 	//     "map00001.csv",
 	//     "-Fe,1",
-	//     "-t,4"
+	//     "-t,5"
 	//   ],
 	//   "outputFiles": [
 	//     {
@@ -295,7 +296,7 @@ func Example_jobmanager_SubmitQuantJob_Naltsos() {
 	// DEBUG:  Wrote file: <CWD>/node00001.pmcs
 	// INFO: Checking for required libraries...
 	// INFO: Running job...
-	// DEBUG: exec.Command starting "./Piquant", args: [map,Config_PIXL_FM_SurfaceOps_Rev2_Sept2021.msa,Calibration_PIXL_FM_SurfaceOps_5minECFs_Rev1_Jul2021.csv,node00001.pmcs,Fe,Ca,map00001.csv,-Fe,1,-t,4]
+	// DEBUG: exec.Command starting "./Piquant", args: [map,Config_PIXL_FM_SurfaceOps_Rev2_Sept2021.msa,Calibration_PIXL_FM_SurfaceOps_5minECFs_Rev1_Jul2021.csv,node00001.pmcs,Fe,Ca,map00001.csv,-Fe,1,-t,5]
 	// INFO: Job quant-id123-node-0 runtime was < 10 sec
 	// DEBUG: Uploaded stdout log to: s3://job-bucket/JobData/048300551/quant-id123/piquant-logs/stdout00001.log
 	// DEBUG: Upload map00001.csv_log.txt -> s3://job-bucket/JobData/048300551/quant-id123/piquant-logs/piquant00001.log
@@ -451,7 +452,7 @@ func Example_jobmanager_SubmitQuantJob_983561() {
 	//     "-q,pPIETXCFsr",
 	//     "-b,0,12,60,910,2800,16",
 	//     "-Fe,1",
-	//     "-t,4"
+	//     "-t,5"
 	//   ],
 	//   "outputFiles": [
 	//     {
@@ -498,7 +499,7 @@ func Example_jobmanager_SubmitQuantJob_983561() {
 	// DEBUG:  Wrote file: <CWD>/node00001.pmcs
 	// INFO: Checking for required libraries...
 	// INFO: Running job...
-	// DEBUG: exec.Command starting "./Piquant", args: [map,Config_PIXL_FM_SurfaceOps_Optic8_Jun2021.msa,Calibration_PIXL_FM_ShelfBugFixed_5minECFs_Jun2021.csv,node00001.pmcs,Ca,Ti,map00001.csv,-q,pPIETXCFsr,-b,0,12,60,910,2800,16,-Fe,1,-t,4]
+	// DEBUG: exec.Command starting "./Piquant", args: [map,Config_PIXL_FM_SurfaceOps_Optic8_Jun2021.msa,Calibration_PIXL_FM_ShelfBugFixed_5minECFs_Jun2021.csv,node00001.pmcs,Ca,Ti,map00001.csv,-q,pPIETXCFsr,-b,0,12,60,910,2800,16,-Fe,1,-t,5]
 	// INFO: Job quant-id123-node-0 runtime was < 10 sec
 	// DEBUG: Uploaded stdout log to: s3://job-bucket/JobData/983561/quant-id123/piquant-logs/stdout00001.log
 	// DEBUG: Upload map00001.csv_log.txt -> s3://job-bucket/JobData/983561/quant-id123/piquant-logs/piquant00001.log
@@ -552,7 +553,7 @@ func Example_jobmanager_SubmitQuantJob_983561() {
 	//     "-q,pPIETXCFsr",
 	//     "-b,0,12,60,910,2800,16",
 	//     "-Fe,1",
-	//     "-t,4"
+	//     "-t,5"
 	//   ],
 	//   "outputFiles": [
 	//     {
@@ -599,7 +600,7 @@ func Example_jobmanager_SubmitQuantJob_983561() {
 	// DEBUG:  Wrote file: <CWD>/node00002.pmcs
 	// INFO: Checking for required libraries...
 	// INFO: Running job...
-	// DEBUG: exec.Command starting "./Piquant", args: [map,Config_PIXL_FM_SurfaceOps_Optic8_Jun2021.msa,Calibration_PIXL_FM_ShelfBugFixed_5minECFs_Jun2021.csv,node00002.pmcs,Ca,Ti,map00002.csv,-q,pPIETXCFsr,-b,0,12,60,910,2800,16,-Fe,1,-t,4]
+	// DEBUG: exec.Command starting "./Piquant", args: [map,Config_PIXL_FM_SurfaceOps_Optic8_Jun2021.msa,Calibration_PIXL_FM_ShelfBugFixed_5minECFs_Jun2021.csv,node00002.pmcs,Ca,Ti,map00002.csv,-q,pPIETXCFsr,-b,0,12,60,910,2800,16,-Fe,1,-t,5]
 	// INFO: Job quant-id123-node-1 runtime was < 10 sec
 	// DEBUG: Uploaded stdout log to: s3://job-bucket/JobData/983561/quant-id123/piquant-logs/stdout00002.log
 	// DEBUG: Upload map00002.csv_log.txt -> s3://job-bucket/JobData/983561/quant-id123/piquant-logs/piquant00002.log
@@ -653,7 +654,7 @@ func Example_jobmanager_SubmitQuantJob_983561() {
 	//     "-q,pPIETXCFsr",
 	//     "-b,0,12,60,910,2800,16",
 	//     "-Fe,1",
-	//     "-t,4"
+	//     "-t,5"
 	//   ],
 	//   "outputFiles": [
 	//     {
@@ -700,7 +701,7 @@ func Example_jobmanager_SubmitQuantJob_983561() {
 	// DEBUG:  Wrote file: <CWD>/node00003.pmcs
 	// INFO: Checking for required libraries...
 	// INFO: Running job...
-	// DEBUG: exec.Command starting "./Piquant", args: [map,Config_PIXL_FM_SurfaceOps_Optic8_Jun2021.msa,Calibration_PIXL_FM_ShelfBugFixed_5minECFs_Jun2021.csv,node00003.pmcs,Ca,Ti,map00003.csv,-q,pPIETXCFsr,-b,0,12,60,910,2800,16,-Fe,1,-t,4]
+	// DEBUG: exec.Command starting "./Piquant", args: [map,Config_PIXL_FM_SurfaceOps_Optic8_Jun2021.msa,Calibration_PIXL_FM_ShelfBugFixed_5minECFs_Jun2021.csv,node00003.pmcs,Ca,Ti,map00003.csv,-q,pPIETXCFsr,-b,0,12,60,910,2800,16,-Fe,1,-t,5]
 	// INFO: Job quant-id123-node-2 runtime was < 10 sec
 	// DEBUG: Uploaded stdout log to: s3://job-bucket/JobData/983561/quant-id123/piquant-logs/stdout00003.log
 	// DEBUG: Upload map00003.csv_log.txt -> s3://job-bucket/JobData/983561/quant-id123/piquant-logs/piquant00003.log
@@ -754,7 +755,7 @@ func Example_jobmanager_SubmitQuantJob_983561() {
 	//     "-q,pPIETXCFsr",
 	//     "-b,0,12,60,910,2800,16",
 	//     "-Fe,1",
-	//     "-t,4"
+	//     "-t,5"
 	//   ],
 	//   "outputFiles": [
 	//     {
@@ -801,7 +802,7 @@ func Example_jobmanager_SubmitQuantJob_983561() {
 	// DEBUG:  Wrote file: <CWD>/node00004.pmcs
 	// INFO: Checking for required libraries...
 	// INFO: Running job...
-	// DEBUG: exec.Command starting "./Piquant", args: [map,Config_PIXL_FM_SurfaceOps_Optic8_Jun2021.msa,Calibration_PIXL_FM_ShelfBugFixed_5minECFs_Jun2021.csv,node00004.pmcs,Ca,Ti,map00004.csv,-q,pPIETXCFsr,-b,0,12,60,910,2800,16,-Fe,1,-t,4]
+	// DEBUG: exec.Command starting "./Piquant", args: [map,Config_PIXL_FM_SurfaceOps_Optic8_Jun2021.msa,Calibration_PIXL_FM_ShelfBugFixed_5minECFs_Jun2021.csv,node00004.pmcs,Ca,Ti,map00004.csv,-q,pPIETXCFsr,-b,0,12,60,910,2800,16,-Fe,1,-t,5]
 	// INFO: Job quant-id123-node-3 runtime was < 10 sec
 	// DEBUG: Uploaded stdout log to: s3://job-bucket/JobData/983561/quant-id123/piquant-logs/stdout00004.log
 	// DEBUG: Upload map00004.csv_log.txt -> s3://job-bucket/JobData/983561/quant-id123/piquant-logs/piquant00004.log
@@ -952,7 +953,7 @@ func Example_jobmanager_SubmitQuantJob_983561_FailJobNotFound() {
 	//     "-q,pPIETXCFsr",
 	//     "-b,0,12,60,910,2800,16",
 	//     "-Fe,1",
-	//     "-t,4"
+	//     "-t,5"
 	//   ],
 	//   "outputFiles": [
 	//     {
@@ -999,7 +1000,7 @@ func Example_jobmanager_SubmitQuantJob_983561_FailJobNotFound() {
 	// DEBUG:  Wrote file: <CWD>/node00001.pmcs
 	// INFO: Checking for required libraries...
 	// INFO: Running job...
-	// DEBUG: exec.Command starting "./Piquant", args: [map,Config_PIXL_FM_SurfaceOps_Optic8_Jun2021.msa,Calibration_PIXL_FM_ShelfBugFixed_5minECFs_Jun2021.csv,node00001.pmcs,Ca,Ti,map00001.csv,-q,pPIETXCFsr,-b,0,12,60,910,2800,16,-Fe,1,-t,4]
+	// DEBUG: exec.Command starting "./Piquant", args: [map,Config_PIXL_FM_SurfaceOps_Optic8_Jun2021.msa,Calibration_PIXL_FM_ShelfBugFixed_5minECFs_Jun2021.csv,node00001.pmcs,Ca,Ti,map00001.csv,-q,pPIETXCFsr,-b,0,12,60,910,2800,16,-Fe,1,-t,5]
 	// INFO: Job quant-id123-node-0 runtime was < 10 sec
 	// DEBUG: Uploaded stdout log to: s3://job-bucket/JobData/983561/quant-id123/piquant-logs/stdout00001.log
 	// DEBUG: Upload map00001.csv_log.txt -> s3://job-bucket/JobData/983561/quant-id123/piquant-logs/piquant00001.log
