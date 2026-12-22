@@ -141,7 +141,7 @@ func Example_localFileSystem() {
 	// Read JSON no-indent: <nil>, {Hello 778 World}
 	// Read Binary: <nil>, [250 130 10 0 33]
 	// Read bad path, got not found error: true
-	// Read bad JSON: invalid character 'ú' looking for beginning of value
+	// Read bad JSON: invalid character '\xfa' looking for beginning of value
 	// Not a "not found" error: true
 	// Listing: <nil>, [the-files/data.bin the-files/pretty.json the-files/subdir/copied.json the-files/subdir/ugly.json]
 	// Listing subdir: <nil>, [the-files/subdir/copied.json the-files/subdir/ugly.json]
@@ -178,7 +178,7 @@ func Example_localFileSystemS3Sim() {
 	// Read JSON no-indent: <nil>, {Hello 778 World}
 	// Read Binary: <nil>, [250 130 10 0 33]
 	// Read bad path, got not found error: true
-	// Read bad JSON: invalid character 'ú' looking for beginning of value
+	// Read bad JSON: invalid character '\xfa' looking for beginning of value
 	// Not a "not found" error: true
 	// Listing: <nil>, [the-files/data.bin the-files/pretty.json the-files/subdir/copied.json the-files/subdir/ugly.json]
 	// Listing subdir: <nil>, [the-files/subdir/copied.json the-files/subdir/ugly.json]
@@ -243,7 +243,7 @@ func Example_s3() {
 	// Read JSON no-indent: <nil>, {Hello 778 World}
 	// Read Binary: <nil>, [250 130 10 0 33]
 	// Read bad path, got not found error: true
-	// Read bad JSON: invalid character 'ú' looking for beginning of value
+	// Read bad JSON: invalid character '\xfa' looking for beginning of value
 	// Not a "not found" error: true
 	// Listing: <nil>, [the-files/data.bin the-files/pretty.json the-files/subdir/copied.json the-files/subdir/ugly.json]
 	// Listing subdir: <nil>, [the-files/subdir/copied.json the-files/subdir/ugly.json]

@@ -441,7 +441,7 @@ func Example_jobmanager_SubmitExpressionJob_048300551_OK_NoDuplicateRuns() {
 	}
 
 	// Run the job node queue processing code
-	jn := jobnode.CreateJobNode("pixlise-job", "",
+	jn := jobnode.CreateJobNode("pixlise-job", false, "",
 		servicesMock.JobBucketForUnitTest, servicesMock.ConfigBucketForUnitTest, servicesMock.UsersBucketForUnitTest, servicesMock.DatasetsBucketForUnitTest,
 		svcs.InstanceId, svcs.FS, svcs.MongoDB, svcs.Log, svcs.TimeStamper)
 	jn.StartJobs([]string{status.JobItemId + "-node-0"})
@@ -549,7 +549,7 @@ func Example_jobmanager_SubmitExpressionJob_048300551_OK_AllowSecondRunToOverwri
 	}
 
 	// Run the job node queue processing code
-	jn := jobnode.CreateJobNode("pixlise-job", "",
+	jn := jobnode.CreateJobNode("pixlise-job", false, "",
 		servicesMock.JobBucketForUnitTest, servicesMock.ConfigBucketForUnitTest, servicesMock.UsersBucketForUnitTest, servicesMock.DatasetsBucketForUnitTest,
 		svcs.InstanceId, svcs.FS, svcs.MongoDB, svcs.Log, svcs.TimeStamper)
 	jn.StartJobs([]string{status.JobItemId + "-node-0"})
@@ -583,7 +583,7 @@ func Example_jobmanager_SubmitExpressionJob_048300551_OK_AllowSecondRunToOverwri
 	}
 
 	// Run the job node queue processing code
-	jn = jobnode.CreateJobNode("pixlise-job", "",
+	jn = jobnode.CreateJobNode("pixlise-job", false, "",
 		servicesMock.JobBucketForUnitTest, servicesMock.ConfigBucketForUnitTest, servicesMock.UsersBucketForUnitTest, servicesMock.DatasetsBucketForUnitTest,
 		svcs.InstanceId, svcs.FS, svcs.MongoDB, svcs.Log, svcs.TimeStamper)
 	jn.StartJobs([]string{status.JobItemId + "-node-0"})
@@ -778,7 +778,7 @@ func runExprJobTest(exprId, scanId, quantId string, modIds, modVers []string, ex
 	}
 
 	// Run the job node queue processing code
-	jn := jobnode.CreateJobNode("pixlise-job", "",
+	jn := jobnode.CreateJobNode("pixlise-job", false, "",
 		servicesMock.JobBucketForUnitTest, servicesMock.ConfigBucketForUnitTest, servicesMock.UsersBucketForUnitTest, servicesMock.DatasetsBucketForUnitTest,
 		svcs.InstanceId, svcs.FS, svcs.MongoDB, svcs.Log, svcs.TimeStamper)
 	jn.StartJobs([]string{status.JobItemId + "-node-0"})

@@ -17,7 +17,7 @@
 
 package quantRunner
 
-func EstimateNodeCount(spectraCount uint, elementCount uint, desiredRunTimeSec uint, maxNodes uint) uint {
+func EstimateNodeCount(spectraCount uint, elementCount uint, desiredRunTimeSec uint) uint {
 	// Real world testing:
 	// 23 elements, 1377 spectra ran as 50 jobs, 25 nodes in 600sec => total processing is 30,000sec => 1 spectrum takes 21.8
 	// 4 elements, 1377 spectra ran as 32 jobs, 16 nodes in 250sec => total processing is 8,000sec => 1 spectrum takes 5.8
@@ -40,8 +40,6 @@ func EstimateNodeCount(spectraCount uint, elementCount uint, desiredRunTimeSec u
 	// Make sure it's within limits
 	if nodeCount <= 0 {
 		nodeCount = 1
-	} else if nodeCount > maxNodes {
-		nodeCount = maxNodes
 	}
 
 	return uint(nodeCount)

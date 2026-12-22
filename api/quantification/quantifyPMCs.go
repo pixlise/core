@@ -32,7 +32,7 @@ func makePMCListFilesForQuantPMCs(
 		spectraCount *= 2
 	}
 
-	nodeCount := quantRunner.EstimateNodeCount(spectraCount, uint(len(userParams.Elements)), uint(userParams.RunTimeSec), cfg.Jobs.MaxQuantNodes)
+	nodeCount := quantRunner.EstimateNodeCount(spectraCount, uint(len(userParams.Elements)), uint(userParams.RunTimeSec))
 
 	if cfg.Jobs.NodeCountOverride > 0 {
 		nodeCount = cfg.Jobs.NodeCountOverride

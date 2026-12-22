@@ -8,30 +8,30 @@ func Example_estimateNodeCount() {
 	elems := []uint{1, 4, 23}
 	for _, elemCount := range elems {
 		for _, runtimeSec := range runtimeSecs {
-			nodes := EstimateNodeCount(1377, elemCount, runtimeSec, 150)
+			nodes := EstimateNodeCount(1377, elemCount, runtimeSec)
 			fmt.Printf("EstimateNodeCount(1377 spectra, %v elems, %v sec, 50 maxNodes): %v\n", elemCount, runtimeSec, nodes)
 		}
 	}
 
 	// Output:
-	// EstimateNodeCount(1377 spectra, 1 elems, 30 sec, 50 maxNodes): 150
+	// EstimateNodeCount(1377 spectra, 1 elems, 30 sec, 50 maxNodes): 161
 	// EstimateNodeCount(1377 spectra, 1 elems, 60 sec, 50 maxNodes): 80
 	// EstimateNodeCount(1377 spectra, 1 elems, 120 sec, 50 maxNodes): 40
 	// EstimateNodeCount(1377 spectra, 1 elems, 180 sec, 50 maxNodes): 26
 	// EstimateNodeCount(1377 spectra, 1 elems, 300 sec, 50 maxNodes): 16
 	// EstimateNodeCount(1377 spectra, 1 elems, 600 sec, 50 maxNodes): 8
 	// EstimateNodeCount(1377 spectra, 1 elems, 900 sec, 50 maxNodes): 5
-	// EstimateNodeCount(1377 spectra, 4 elems, 30 sec, 50 maxNodes): 150
+	// EstimateNodeCount(1377 spectra, 4 elems, 30 sec, 50 maxNodes): 254
 	// EstimateNodeCount(1377 spectra, 4 elems, 60 sec, 50 maxNodes): 127
 	// EstimateNodeCount(1377 spectra, 4 elems, 120 sec, 50 maxNodes): 63
 	// EstimateNodeCount(1377 spectra, 4 elems, 180 sec, 50 maxNodes): 42
 	// EstimateNodeCount(1377 spectra, 4 elems, 300 sec, 50 maxNodes): 25
 	// EstimateNodeCount(1377 spectra, 4 elems, 600 sec, 50 maxNodes): 12
 	// EstimateNodeCount(1377 spectra, 4 elems, 900 sec, 50 maxNodes): 8
-	// EstimateNodeCount(1377 spectra, 23 elems, 30 sec, 50 maxNodes): 150
-	// EstimateNodeCount(1377 spectra, 23 elems, 60 sec, 50 maxNodes): 150
-	// EstimateNodeCount(1377 spectra, 23 elems, 120 sec, 50 maxNodes): 150
-	// EstimateNodeCount(1377 spectra, 23 elems, 180 sec, 50 maxNodes): 150
+	// EstimateNodeCount(1377 spectra, 23 elems, 30 sec, 50 maxNodes): 1130
+	// EstimateNodeCount(1377 spectra, 23 elems, 60 sec, 50 maxNodes): 565
+	// EstimateNodeCount(1377 spectra, 23 elems, 120 sec, 50 maxNodes): 282
+	// EstimateNodeCount(1377 spectra, 23 elems, 180 sec, 50 maxNodes): 188
 	// EstimateNodeCount(1377 spectra, 23 elems, 300 sec, 50 maxNodes): 113
 	// EstimateNodeCount(1377 spectra, 23 elems, 600 sec, 50 maxNodes): 56
 	// EstimateNodeCount(1377 spectra, 23 elems, 900 sec, 50 maxNodes): 37

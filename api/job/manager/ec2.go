@@ -97,7 +97,7 @@ echo "Downloading global-bumdle.pem..."
 wget https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -O global-bundle.pem
 
 echo "Running job node..."
-./pixlise-job-node -jobBucket "%v" -usersBucket "%v" -configBucket "%v" -datasetsBucket "%v" -jobContainer "%v" -mongoSecret "%v" -envName "%v" -maxRunTimeSec "%v" -jobs "%v"
+./pixlise-job-node -jobBucket "%v" -usersBucket "%v" -configBucket "%v" -datasetsBucket "%v" -jobContainer "%v" -mongoSecret "%v" -envName "%v" -maxRunTimeSec "%v" -jobs "%v" -logToS3 "%v"
 
 # TODO: save init log to bucket, eg like this - aws s3 cp /var/log/cloud-init-output.log s3://.../Nodes/
 
@@ -118,6 +118,7 @@ shutdown -h +1
 		jm.svcs.Config.EnvironmentName,
 		jm.svcs.Config.Jobs.MaxNodeRunTimeSec-5,
 		jobIdListStr,
+		fmt.Sprintf("%v", jm.svcs.Config.Jobs.LogJobNodeToS3),
 	)
 
 	input := &ec2.RunInstancesInput{
@@ -301,6 +302,7 @@ func (jm *JobManager) startJobNodes(jobIds []string) error {
 			jm.svcs.Log.Infof("  startJobNodes starting local job node")
 			jm.localJobNode = jobnode.CreateJobNode(
 				"local-job",
+				false,
 				jm.svcs.Config.Jobs.RunnerDockerImage,
 				jm.svcs.Config.PiquantJobsBucket,
 				jm.svcs.Config.ConfigBucket,

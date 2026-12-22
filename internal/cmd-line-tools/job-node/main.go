@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/pixlise/core/v5/api/filepaths"
 	"github.com/pixlise/core/v5/api/job/jobnode"
 	"github.com/pixlise/core/v5/api/services"
 	"github.com/pixlise/core/v5/core/awsutil"
@@ -31,6 +32,7 @@ func main() {
 	// Read args
 	var jobBucket, usersBucket, configBucket, datasetsBucket, jobContainer, instanceId, mongoSecret, envName, jobs string
 	var maxRunTimeSec int64
+	var logToS3 bool
 
 	flag.StringVar(&jobBucket, "jobBucket", "", "Bucket to read job data from")
 	flag.StringVar(&usersBucket, "usersBucket", "", "Bucket to read user data from")
@@ -42,6 +44,7 @@ func main() {
 	flag.StringVar(&envName, "envName", "", "Name of PIXLISE environment, eg dev, prod. Forms the DB name we connect to")
 	flag.StringVar(&jobs, "jobs", "", "List of job IDs for this job node to run")
 	flag.Int64Var(&maxRunTimeSec, "maxRunTimeSec", 60*15, "Max number seconds this node can exist")
+	flag.BoolVar(&logToS3, "logToS3", false, "For job debugging - if enabled, job is logged to S3 jobs bucket path: "+filepaths.RootJobNodes)
 
 	flag.Parse()
 
@@ -118,7 +121,7 @@ func main() {
 	l.Infof("Running node until all jobs complete or up to %v seconds...", maxRunTimeSec)
 
 	// Create job node
-	jobNode := jobnode.CreateJobNode("job-"+envName, jobContainer, jobBucket, configBucket, usersBucket, datasetsBucket, instanceId, fs, db, &l, &ts)
+	jobNode := jobnode.CreateJobNode("job-"+envName, logToS3, jobContainer, jobBucket, configBucket, usersBucket, datasetsBucket, instanceId, fs, db, &l, &ts)
 
 	// Check if there are any jobs waiting to be picked up
 	jobNode.StartJobs(jobIds)

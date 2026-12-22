@@ -140,6 +140,7 @@ type JobRunningConfig struct {
 
 	// How many nodes to run, and limits for how long they run
 	MaxNodeRunTimeSec uint32
+	PIQUANTThreads    uint
 	NodeCountOverride uint // Forces PMC list generation to create this many nodes. Mainly usable for testing.
 	MaxQuantNodes     uint // Limiting how many nodes we run simultaneously
 
@@ -147,6 +148,7 @@ type JobRunningConfig struct {
 	AWSSecret         string
 	NodeS3Path        string
 	RunnerDockerImage string // Docker image to run expressions, python code and PIQUANT on the back end
+	LogJobNodeToS3    bool   // Debug logging option - if all else fails, this will log the job start/end to S3 jobs bucket job
 }
 
 func homeDir() string {
@@ -265,11 +267,19 @@ func applyConfigLimits(cfg *APIConfig) {
 	}
 
 	if cfg.Jobs.MaxQuantNodes <= 0 {
-		cfg.Jobs.MaxQuantNodes = 120
+		cfg.Jobs.MaxQuantNodes = 60
 	}
 
 	if cfg.Jobs.MaxNodeRunTimeSec <= 0 {
 		cfg.Jobs.MaxNodeRunTimeSec = 30 * 60
+	}
+
+	if cfg.Jobs.PIQUANTThreads < 1 {
+		cfg.Jobs.PIQUANTThreads = 1
+	}
+
+	if cfg.Jobs.PIQUANTThreads > 64 {
+		cfg.Jobs.PIQUANTThreads = 64
 	}
 
 	if argNodeCountOverride > 0 {
